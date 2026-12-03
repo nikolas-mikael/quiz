@@ -821,21 +821,30 @@ tampilkanHitung();
   $("waktu").textContent=fmtWaktu(KONFIG.durasiMenit*60); jagaBahasa(); tampilkan("layarMulai");
 })();
 </script>
-<!-- ===== ISTIRAHAT: hitung mundur ke 11.00 WIB + minigame =====
-     Tempel blok ini TEPAT SEBELUM </body> di file ujian (setelah </script> terakhir).
-     Mengubah jam buka: ganti tanggal/jam pada BUKA di bagian script. -->
-<style>
-  .istirahat{--ib:#FFE9A8;--ii:#2B2118;--ia:#3F7D6B;position:fixed;inset:0;z-index:300;overflow-y:auto;display:flex;padding:2rem 1rem;background:var(--ib);color:var(--ii);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;text-align:center;-webkit-user-select:none;user-select:none}
-  html[data-tema="gelap"] .istirahat{--ib:#1F2A26;--ii:#FFE9A8;--ia:#8FD1B9}
-  .istirahat[hidden]{display:none}
+  <style>
+  .istirahat{--ib:#FFE9A8;--ii:#2B2118;--ia:#3F7D6B;--ik:rgba(255,255,255,.45);position:fixed;inset:0;z-index:300;overflow-y:auto;display:flex;padding:2rem 1rem;background:var(--ib);color:var(--ii);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;text-align:center;-webkit-user-select:none;user-select:none}
+  html[data-tema="gelap"] .istirahat{--ib:#1F2A26;--ii:#FFE9A8;--ia:#8FD1B9;--ik:rgba(0,0,0,.25)}
+  .istirahat[hidden],.istirahat [hidden]{display:none!important}
   .ist-in{margin:auto;width:100%;max-width:640px;display:flex;flex-direction:column;align-items:center;gap:1.1rem}
   .istirahat h1{margin:0;font:900 clamp(3rem,14vw,7rem)/1 "Trebuchet MS","Segoe UI",system-ui,sans-serif;letter-spacing:-.03em;transform:rotate(-3deg)}
   .istirahat .ist-sub{margin:0;max-width:22ch;font-size:clamp(1.3rem,5vw,2.2rem);line-height:1.3;font-weight:600;color:var(--ia)}
   .istirahat .ist-label{margin:.6rem 0 0;font-size:1rem;font-weight:600;opacity:.85}
-  .istirahat .ist-hitung{font:700 clamp(2.6rem,12vw,4.6rem)/1 var(--mono,"JetBrains Mono",ui-monospace,monospace);letter-spacing:.02em;color:var(--ii)}
-  .istirahat canvas{display:block;width:100%;height:auto;margin-top:.8rem;border-bottom:3px solid var(--ii);touch-action:manipulation;cursor:pointer}
-  .istirahat canvas:focus-visible{outline:3px solid var(--ia);outline-offset:4px}
+  .istirahat .ist-hitung{font:700 clamp(2.6rem,12vw,4.6rem)/1 var(--mono,"JetBrains Mono",ui-monospace,monospace);letter-spacing:.02em}
   .istirahat .ist-hint{margin:0;font-size:.95rem;opacity:.8}
+  .ist-game{width:100%;margin-top:.8rem;padding:1rem;border:2px solid var(--ii);border-radius:16px;background:var(--ik);text-align:left}
+  .ig-top{display:flex;justify-content:space-between;gap:1rem;margin-bottom:.7rem;font:700 .95rem var(--mono,"JetBrains Mono",ui-monospace,monospace)}
+  .ig-nyawa{color:#E5484D;letter-spacing:.1em}
+  .ig-tanya{margin:0 0 .8rem;font-size:clamp(1.05rem,3.6vw,1.3rem);font-weight:700;line-height:1.4}
+  .ig-tanya em{font-style:normal;color:var(--ia)}
+  .ig-opsi{display:grid;gap:.55rem}
+  .ig-opsi button{display:flex;align-items:center;gap:.7rem;width:100%;padding:.7rem .8rem;border:2px solid var(--ii);border-radius:12px;background:transparent;color:var(--ii);text-align:left;font:700 1rem var(--mono,"JetBrains Mono",ui-monospace,monospace)}
+  .ig-opsi button:hover{background:var(--ik)}
+  .ig-no{flex:0 0 1.7rem;height:1.7rem;border-radius:8px;display:grid;place-items:center;background:var(--ii);color:var(--ib);font-size:.85rem}
+  .ig-opsi button.benar{background:var(--ia);border-color:var(--ia);color:var(--ib)}
+  .ig-opsi button.salah{background:#B3192B;border-color:#B3192B;color:#fff}
+  .ig-opsi.kunci button{pointer-events:none}
+  .ig-umpan{min-height:3.2em;margin:.8rem 0 0;font-size:.95rem;line-height:1.45}
+  .ig-lanjut{margin-top:.6rem;width:100%;padding:.8rem;border:0;border-radius:12px;background:var(--ia);color:var(--ib);font:700 1rem "Trebuchet MS",system-ui,sans-serif}
   @media(prefers-reduced-motion:no-preference){.istirahat h1{animation:istGoyang .5s ease-in-out 2}}
   @keyframes istGoyang{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 </style>
@@ -843,49 +852,65 @@ tampilkanHitung();
 <div class="istirahat" id="istirahat" hidden role="dialog" aria-modal="true" aria-labelledby="istJudul">
   <div class="ist-in">
     <h1 id="istJudul">Hayo ngapain?</h1>
-    <p class="ist-sub">Istirahat dulu belum sarapan gwehj</p>
-    <p class="ist-label">Ujian dibuka pukul 11.00 WIB, tinggal</p>
+    <p class="ist-sub" id="istSub"></p>
+    <p class="ist-label" id="istLabel"></p>
     <div class="ist-hitung" id="istHitung" role="timer">00:00:00</div>
-    <canvas id="istGame" width="640" height="200" tabindex="0" aria-label="Minigame lompat kaktus. Tekan spasi, panah atas, atau ketuk untuk melompat."></canvas>
-    <p class="ist-hint">Spasi / ↑ / ketuk layar untuk lompat</p>
+    <div class="ist-game" id="istGame">
+      <div class="ig-top"><span class="ig-nyawa" id="igNyawa"></span><span id="igSkor"></span></div>
+      <p class="ig-tanya" id="igTanya"></p>
+      <div class="ig-opsi" id="igOpsi"></div>
+      <p class="ig-umpan" id="igUmpan" aria-live="polite"></p>
+      <button type="button" class="ig-lanjut" id="igLanjut" hidden>Lanjut</button>
+    </div>
+    <p class="ist-hint">Tebak rumus tenses yang tepat · tombol 1–4 di keyboard · 3 nyawa</p>
   </div>
 </div>
 
 <script>
 (function () {
-  /* Jam buka ujian: 3 Desember 2026, 11.00 WIB (UTC+7) */
-  var BUKA = new Date("2026-12-03T11:00:00+07:00").getTime();
+  /* JADWAL (WIB = UTC+7). Di luar jadwal ini ujian terbuka. */
+  var JADWAL = [
+    { sampai: new Date("2026-12-03T11:00:00+07:00").getTime(),
+      sub: "Istirahat dulu belum sarapan gwehj",
+      label: "Ujian dibuka pukul 11.00 WIB, tinggal" },
+    { dari: new Date("2026-12-03T15:00:00+07:00").getTime(),
+      sampai: new Date("2026-12-04T07:30:00+07:00").getTime(),
+      sub: "Istirahat dulu capek aku nak pulang",
+      label: "Ujian dibuka lagi besok, 4 Desember pukul 07.30 WIB, tinggal" }
+  ];
+  var AKHIR = JADWAL[JADWAL.length - 1].sampai;
+
   var box = document.getElementById('istirahat');
   if (!box) return;
-  if (Date.now() >= BUKA) { box.remove(); return; }
+  var subEl = document.getElementById('istSub'), labelEl = document.getElementById('istLabel'), hitungEl = document.getElementById('istHitung');
+  var tertutup = false, wAktif = null, timer = 0, teksLama = '', overflowAsal = '';
+  var terkunci = [];
 
-  var canvas = document.getElementById('istGame');
-  var hitungEl = document.getElementById('istHitung');
-  var ctx = canvas.getContext('2d');
-  var W = canvas.width, GROUND = 170;
-  var aktif = true, raf = 0, timer = 0, teksLama = '';
-  var terkunci = ['.kop', 'main.kanvas', '#gerbang'].map(function (s) { return document.querySelector(s); }).filter(Boolean);
-  var overflowAsal = document.body.style.overflow;
-
-  /* kunci halaman ujian selama istirahat */
-  terkunci.forEach(function (n) { n.setAttribute('inert', ''); });
-  document.body.style.overflow = 'hidden';
-  box.hidden = false;
-
-  /* ---------- hitung mundur ---------- */
-  function p(n) { return n < 10 ? '0' + n : '' + n; }
-  function tick() {
-    var s = Math.ceil((BUKA - Date.now()) / 1000);
-    if (s <= 0) { selesai(); return; }
-    var t = p(Math.floor(s / 3600)) + ':' + p(Math.floor(s % 3600 / 60)) + ':' + p(s % 60);
-    if (t !== teksLama) { hitungEl.textContent = t; teksLama = t; }
+  function cari(t) {
+    for (var i = 0; i < JADWAL.length; i++) {
+      var j = JADWAL[i];
+      if ((j.dari == null || t >= j.dari) && t < j.sampai) return j;
+    }
+    return null;
   }
+  function p(n) { return n < 10 ? '0' + n : '' + n; }
 
-  function selesai() {
-    aktif = false;
-    clearInterval(timer);
-    cancelAnimationFrame(raf);
-    document.removeEventListener('keydown', onKey);
+  function tutup(w) {
+    try {
+      if (typeof S !== 'undefined' && S.mulai && !S.selesai && typeof selesaikan === 'function') selesaikan('Exam closed (scheduled)');
+    } catch (e) {}
+    terkunci = ['.kop', 'main.kanvas', '#gerbang'].map(function (s) { return document.querySelector(s); }).filter(Boolean);
+    terkunci.forEach(function (n) { n.setAttribute('inert', ''); });
+    overflowAsal = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    tertutup = true;
+    gameBaru();
+    box.hidden = false;
+    pasangTeks(w);
+  }
+  function pasangTeks(w) { wAktif = w; subEl.textContent = w.sub; labelEl.textContent = w.label; teksLama = ''; }
+  function buka() {
+    tertutup = false; wAktif = null;
     box.hidden = true;
     terkunci.forEach(function (n) { n.removeAttribute('inert'); });
     document.body.style.overflow = overflowAsal;
@@ -893,146 +918,92 @@ tampilkanHitung();
     if (g && gg && !gg.hidden) setTimeout(function () { g.focus(); }, 50);
   }
 
-  /* ---------- minigame ---------- */
-  var state = 'idle'; // idle | running | over
-  var player, obstacles, speed, score, best = 0, frame, nextSpawn, clouds;
-
-  function warna(nama) { return getComputedStyle(box).getPropertyValue(nama).trim(); }
-
-  function reset() {
-    player = { x: 50, y: GROUND - 40, w: 38, h: 40, vy: 0, onGround: true };
-    obstacles = [];
-    clouds = [{ x: 480, y: 40 }, { x: 220, y: 70 }];
-    speed = 5; score = 0; frame = 0; nextSpawn = 70;
-  }
-
-  function jump() {
-    if (state !== 'running') { reset(); state = 'running'; }
-    if (player.onGround) { player.vy = -12.5; player.onGround = false; }
-  }
-
-  function spawn() {
-    var h = 28 + Math.floor(Math.random() * 22);
-    var w = 16 + Math.floor(Math.random() * 10);
-    var dobel = Math.random() < 0.25;
-    obstacles.push({ x: W + 10, w: dobel ? w * 2 - 4 : w, h: h, dobel: dobel });
-    nextSpawn = 55 + Math.floor(Math.random() * 60) + Math.floor(speed * 4);
-  }
-
-  function update() {
-    frame++;
-    score += speed * 0.04;
-    speed = Math.min(12, 5 + score / 120);
-    player.vy += 0.75;
-    player.y += player.vy;
-    if (player.y >= GROUND - player.h) { player.y = GROUND - player.h; player.vy = 0; player.onGround = true; }
-    if (--nextSpawn <= 0) spawn();
-    for (var i = obstacles.length - 1; i >= 0; i--) {
-      obstacles[i].x -= speed;
-      if (obstacles[i].x + obstacles[i].w < 0) obstacles.splice(i, 1);
+  function tick() {
+    var now = Date.now(), w = cari(now);
+    if (!w) {
+      if (tertutup) buka();
+      if (now >= AKHIR) clearInterval(timer);
+      return;
     }
-    clouds.forEach(function (c) {
-      c.x -= speed * 0.25;
-      if (c.x < -60) { c.x = W + 20; c.y = 30 + Math.random() * 50; }
+    if (!tertutup) tutup(w); else if (w !== wAktif) pasangTeks(w);
+    var s = Math.ceil((w.sampai - now) / 1000);
+    var t = p(Math.floor(s / 3600)) + ':' + p(Math.floor(s % 3600 / 60)) + ':' + p(s % 60);
+    if (t !== teksLama) { hitungEl.textContent = t; teksLama = t; }
+  }
+
+  /* minigame: tebak rumus tenses */
+  var TENSES = [
+    { n: 'Simple Present',     f: 'V1 / V1 + s/es',    c: 'She works every day.' },
+    { n: 'Simple Past',        f: 'V2',                c: 'I bought it yesterday.' },
+    { n: 'Simple Future',      f: 'will + V1',         c: 'I will help you.' },
+    { n: 'Present Continuous', f: 'am/is/are + V-ing', c: 'They are running now.' },
+    { n: 'Past Continuous',    f: 'was/were + V-ing',  c: 'I was sleeping at 9.' },
+    { n: 'Future Continuous',  f: 'will be + V-ing',   c: 'I will be studying at 8.' },
+    { n: 'Present Perfect',    f: 'has/have + V3',     c: 'She has just left.' },
+    { n: 'Past Perfect',       f: 'had + V3',          c: 'He had already gone.' },
+    { n: 'Future Perfect',     f: 'will have + V3',    c: 'We will have finished by 5.' }
+  ];
+  var tanyaEl = document.getElementById('igTanya'), opsiEl = document.getElementById('igOpsi'), umpanEl = document.getElementById('igUmpan'),
+      lanjutEl = document.getElementById('igLanjut'), nyawaEl = document.getElementById('igNyawa'), skorEl = document.getElementById('igSkor');
+  var nyawa = 3, skor = 0, streak = 0, best = 0, terakhir = -1, soal = null, terjawab = false;
+
+  function acak(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) { var k = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[k]; a[k] = x; }
+    return a;
+  }
+  function hud() {
+    nyawaEl.textContent = '\u2665'.repeat(nyawa) + '\u2661'.repeat(3 - nyawa);
+    skorEl.textContent = 'Skor ' + skor + ' \u00b7 Rekor ' + best;
+  }
+  function gameBaru() { nyawa = 3; skor = 0; streak = 0; terakhir = -1; bangunSoal(); }
+  function bangunSoal() {
+    terjawab = false;
+    var i; do { i = Math.floor(Math.random() * TENSES.length); } while (i === terakhir);
+    terakhir = i;
+    var t = TENSES[i];
+    var salah = acak(TENSES.filter(function (x) { return x !== t; })).slice(0, 3);
+    soal = { t: t, opsi: acak([t].concat(salah)) };
+    tanyaEl.innerHTML = Math.random() < 0.5
+      ? 'Kalimat: <em>\u201c' + t.c + '\u201d</em><br>Rumusnya yang mana?'
+      : 'Apa rumus <em>' + t.n + '</em>?';
+    opsiEl.innerHTML = ''; opsiEl.classList.remove('kunci');
+    soal.opsi.forEach(function (o, k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = '<span class="ig-no">' + (k + 1) + '</span><span></span>';
+      b.lastChild.textContent = o.f;
+      b.addEventListener('click', function () { pilih(k); });
+      opsiEl.appendChild(b);
     });
-    for (var j = 0; j < obstacles.length; j++) {
-      var o = obstacles[j];
-      var px = player.x + 6, pw = player.w - 12, py = player.y + 4, ph = player.h - 6;
-      var ox = o.x + 2, ow = o.w - 4, oy = GROUND - o.h, oh = o.h;
-      if (px < ox + ow && px + pw > ox && py < oy + oh && py + ph > oy) {
-        state = 'over';
-        best = Math.max(best, Math.floor(score));
-      }
+    umpanEl.textContent = ''; lanjutEl.hidden = true;
+    hud();
+  }
+  function pilih(k) {
+    if (!tertutup || terjawab || !soal) return;
+    terjawab = true;
+    var t = soal.t, benar = soal.opsi[k] === t, btn = opsiEl.children;
+    for (var i = 0; i < btn.length; i++) {
+      if (soal.opsi[i] === t) btn[i].classList.add('benar');
+      else if (i === k) btn[i].classList.add('salah');
     }
+    opsiEl.classList.add('kunci');
+    if (benar) { skor += 10 + Math.min(streak, 5) * 2; streak++; umpanEl.textContent = 'Betul! ' + t.n + ': ' + t.f + '. Contoh: ' + t.c; }
+    else { nyawa--; streak = 0; umpanEl.textContent = 'Belum tepat. ' + t.n + ' = ' + t.f + '. Contoh: ' + t.c; }
+    best = Math.max(best, skor);
+    if (nyawa <= 0) { umpanEl.textContent += ' Game over! Skor ' + skor + '.'; lanjutEl.textContent = 'Main lagi'; }
+    else lanjutEl.textContent = 'Lanjut';
+    hud(); lanjutEl.hidden = false;
+    lanjutEl.focus({ preventScroll: true });
   }
-
-  function gambarPemain(ink, bg) {
-    var x = player.x, y = player.y;
-    ctx.fillStyle = ink;
-    ctx.fillRect(x + 6, y + 14, 22, 18);
-    ctx.fillRect(x, y + 16, 8, 6);
-    ctx.fillRect(x + 22, y + 4, 8, 12);
-    ctx.fillRect(x + 20, y, 18, 12);
-    ctx.fillRect(x + 28, y + 20, 6, 3);
-    var langkah = (state === 'running' && player.onGround) ? Math.floor(frame / 5) % 2 : 0;
-    ctx.fillRect(x + 10, y + 32, 6, langkah ? 8 : 5);
-    ctx.fillRect(x + 20, y + 32, 6, langkah ? 5 : 8);
-    ctx.fillStyle = bg;
-    ctx.fillRect(x + 31, y + 3, 4, 4);
-    if (state === 'over') { ctx.fillStyle = ink; ctx.fillRect(x + 32, y + 4, 2, 2); }
-  }
-
-  function gambarKaktus(o, aksen) {
-    ctx.fillStyle = aksen;
-    function satu(x, w, h) {
-      var top = GROUND - h, tw = Math.max(6, Math.floor(w * 0.4));
-      var cx = x + Math.floor((w - tw) / 2);
-      ctx.fillRect(cx, top, tw, h);
-      ctx.fillRect(x, top + 10, Math.max(4, Math.floor((w - tw) / 2) + 2), 5);
-      ctx.fillRect(x, top + 4, 4, 11);
-      ctx.fillRect(cx + tw - 2, top + 16, Math.floor((w - tw) / 2) + 2, 5);
-      ctx.fillRect(x + w - 4, top + 10, 4, 11);
-    }
-    if (o.dobel) {
-      var half = Math.floor(o.w / 2) + 2;
-      satu(o.x, half, o.h);
-      satu(o.x + o.w - half, half, o.h - 8);
-    } else {
-      satu(o.x, o.w, o.h);
-    }
-  }
-
-  function gambar() {
-    var ink = warna('--ii'), bg = warna('--ib'), aksen = warna('--ia');
-    ctx.clearRect(0, 0, W, canvas.height);
-    ctx.fillStyle = ink;
-    ctx.globalAlpha = 0.15;
-    clouds.forEach(function (c) { ctx.fillRect(c.x, c.y, 46, 8); ctx.fillRect(c.x + 10, c.y - 6, 26, 8); });
-    ctx.globalAlpha = 0.35;
-    var geser = (frame * speed) % 40;
-    for (var gx = -geser; gx < W; gx += 40) ctx.fillRect(gx, GROUND + 8, 14, 2);
-    ctx.globalAlpha = 1;
-    obstacles.forEach(function (o) { gambarKaktus(o, aksen); });
-    gambarPemain(ink, bg);
-    ctx.fillStyle = ink;
-    ctx.font = 'bold 18px "Trebuchet MS", system-ui, sans-serif';
-    ctx.textAlign = 'right';
-    ctx.fillText('HI ' + String(best).padStart(5, '0') + '   ' + String(Math.floor(score)).padStart(5, '0'), W - 12, 26);
-    ctx.textAlign = 'center';
-    if (state === 'idle') {
-      ctx.font = 'bold 22px "Trebuchet MS", system-ui, sans-serif';
-      ctx.fillText('Tekan spasi atau ketuk untuk mulai', W / 2, 100);
-    } else if (state === 'over') {
-      ctx.font = 'bold 30px "Trebuchet MS", system-ui, sans-serif';
-      ctx.fillText('Yah, nabrak kaktus!', W / 2, 90);
-      ctx.font = '18px "Trebuchet MS", system-ui, sans-serif';
-      ctx.fillText('Spasi atau ketuk untuk main lagi', W / 2, 120);
-    }
-  }
-
-  function loop() {
-    if (!aktif) return;
-    if (state === 'running') update();
-    gambar();
-    raf = requestAnimationFrame(loop);
-  }
-
-  function onKey(e) {
-    if (!aktif) return;
-    if (e.code === 'Space' || e.code === 'ArrowUp') {
-      e.preventDefault();
-      if (!e.repeat) jump();
-    }
-  }
-  document.addEventListener('keydown', onKey);
-  canvas.addEventListener('pointerdown', function (e) {
-    e.preventDefault();
-    canvas.focus({ preventScroll: true });
-    jump();
+  lanjutEl.addEventListener('click', function () { if (nyawa <= 0) gameBaru(); else bangunSoal(); });
+  document.addEventListener('keydown', function (e) {
+    if (!tertutup || e.ctrlKey || e.metaKey || e.altKey) return;
+    var n = parseInt(e.key, 10);
+    if (n >= 1 && n <= 4 && soal && n <= soal.opsi.length) { e.preventDefault(); pilih(n - 1); }
   });
 
-  reset();
-  loop();
+  gameBaru();
   tick();
   timer = setInterval(tick, 250);
 })();
