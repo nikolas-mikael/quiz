@@ -144,6 +144,14 @@
   .dialog-aksi{display:flex;gap:12px;justify-content:center;margin-top:26px;flex-wrap:wrap}
   @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
+  /* === pilihan ganda === */
+  .opsi{display:grid;gap:10px;margin-top:18px}
+  .opsi-btn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border:1.5px solid var(--garis);border-radius:12px;background:#FBFAFD;font:700 16px var(--mono);color:var(--tinta)}
+  .opsi-btn:hover{border-color:var(--ungu2)}
+  .opsi-btn .huruf{flex:0 0 30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--unguT);color:var(--ungu);font-size:13px}
+  .opsi-btn.sel{border-color:var(--ungu);background:var(--unguT);color:var(--ungu)}
+  .opsi-btn.sel .huruf{background:var(--ungu);color:#fff}
+
   /* === label tense (remedi) di ujung kanan soal === */
   .pertanyaan.q-baris{max-width:none;display:flex;align-items:flex-start;gap:14px}
   .q-teks{flex:1;min-width:0;max-width:60ch}
@@ -170,7 +178,9 @@
   :where(html[data-tema="gelap"]) .tombol.utama:hover{background:#7D49A8}
   :where(html[data-tema="gelap"]) .tirai.ungu .tombol{color:#4A1A6B}
   :where(html[data-tema="gelap"]) .tombol.polos,:where(html[data-tema="gelap"]) .navsoal button,:where(html[data-tema="gelap"]) .skor,:where(html[data-tema="gelap"]) .field input{background:var(--kartu)}
-  :where(html[data-tema="gelap"]) .isian input,:where(html[data-tema="gelap"]) .fixrow input,:where(html[data-tema="gelap"]) .seg,:where(html[data-tema="gelap"]) .jelas{background:var(--bg)}
+  :where(html[data-tema="gelap"]) .isian input,:where(html[data-tema="gelap"]) .fixrow input,:where(html[data-tema="gelap"]) .seg,:where(html[data-tema="gelap"]) .jelas,:where(html[data-tema="gelap"]) .opsi-btn{background:var(--bg)}
+  :where(html[data-tema="gelap"]) .opsi-btn.sel{background:var(--unguT)}
+  :where(html[data-tema="gelap"]) .opsi-btn.sel .huruf{color:#1C1626}
   :where(html[data-tema="gelap"]) .tanda.kosong{background:var(--garis)}
   :where(html[data-tema="gelap"]) .dlg mark{color:#1C1626}
 </style>
@@ -204,8 +214,8 @@
     <h1 id="judulKuis">Remedial Exam</h1>
     <p class="pengantar" id="deskripsiKuis"></p>
     <div class="format">
-      <div><b>SECTION A · 1–10</b>Fill in the correct tense of the verb in brackets.</div>
-      <div><b>SECTION B · 11–15</b>Tap the underlined part with the verb error, then type its correct form.</div>
+      <div><b>SECTION A · 1–5</b>Tap the underlined part with the verb error, then type its correct form.</div>
+      <div><b>SECTION B · 6–15</b>Multiple choice: choose the correct verb form for the blank.</div>
       <div><b>SECTION C · 16–20</b>Fill in the blank inside a short dialogue.</div>
     </div>
     <div class="baris">
@@ -219,7 +229,7 @@
         <li>Do not switch tabs, open other apps, or minimise the window.</li>
         <li>Every time you leave this page counts as <b>one violation</b>. After <b><span class="maksPelanggaran">3</span></b>, the exam locks.</li>
         <li>Your question set is <b>fixed on this device</b>. Reloading does not change it. After a teacher reset, you get <b>a set you have not done yet</b>.</li>
-        <li>Questions: <b><span id="infoSoal"></span></b>. Type only the words for the blank; capital letters do not matter; contractions are accepted.</li>
+        <li>Questions: <b><span id="infoSoal"></span></b>. For typed answers, type only the words needed; capital letters do not matter; contractions are accepted.</li>
         <li>This is a remedial exam: <b>the tense of each question is shown on the right</b>.</li>
         <li>Time limit: <b><span id="durasiTeks"></span> minutes</b>. Submitted automatically when time runs out.</li>
         <li>The <b>correct answers and explanations</b> open after you submit <b>only if you answered every question</b>. Leave one blank and they stay locked.</li>
@@ -277,155 +287,155 @@
 /* =========================================================
    BANK SOAL REMEDI — 6 paket × 20 soal
    Urutan tense tiap paket (nomor asli):
-     1 SPr(-) 2 SPa 3 PrC 4 PaC 5 PaP 6 PrP 7 FC 8 FP 9 SF 10 PrP(since/for)
-     11 SPr 12 SPa 13 PrC 14 PrP 15 PaP            (koreksi: 4 bagian [ ], satu salah)
-     16 PrC 17 PrP 18 SPa 19 PaC 20 FC             (dialog: tiap baris maksimal satu ____)
+     1 SPr 2 SPa 3 PrC 4 PrP 5 PaP                                   (koreksi: 4 bagian [ ], satu salah)
+     6 SPr(-) 7 SPa 8 PrC 9 PaC 10 PaP 11 PrP 12 FC 13 FP 14 SF 15 PrP(since/for)   (pilihan ganda)
+     16 PrC 17 PrP 18 SPa 19 PaC 20 FC                               (dialog: tiap baris maksimal satu ____)
    Format:
-     isian   : ["kalimat ____ (verb)", ["jawaban","variasi"]]
      koreksi : ["[bag A] [bag B] [bag C] [bag D] sisa kalimat", "huruf salah", ["bentuk benar","variasi"]]
+     pilihan : ["kalimat ____ (verb)", ["opsi A","opsi B","opsi C","opsi D"], indeksBenar (0=A,1=B,2=C,3=D)]
      dialog  : { judul, baris:[ ["Pembicara","teks ____ (verb)", ["jawaban"]] , ["Pembicara","teks tanpa blank"] ] }
    LABEL TENSE (kanan soal) & PENJELASAN dibuat otomatis dari array INFO_NOMOR.
    Kalau urutan tense diubah, ubah juga array INFO_NOMOR.
    ========================================================= */
 const PAKET=[
 {nama:"Set A",
- isian:[
-  ["Rina ____ (not / like) spicy food.",["does not like","doesn't like"]],
-  ["Two days ago, the technician ____ (replace) the old sensor.",["replaced"]],
-  ["Look! The students ____ (run) to the canteen.",["are running"]],
-  ["When the power failed, the operators ____ (still / calibrate) the gauges.",["were still calibrating"]],
-  ["By the time the inspector arrived, we ____ (already / clean) the machines.",["had already cleaned"]],
-  ["She ____ (just / leave) the office.",["has just left"]],
-  ["At 8 p.m. tomorrow, I ____ (still / study) for the test, so don't call me.",["will still be studying","'ll still be studying"]],
-  ["By the end of this year, this factory ____ (produce) one million parts.",["will have produced"]],
-  ["Don't worry, I ____ (carry) those tools for you.",["will carry","'ll carry","am going to carry","'m going to carry"]],
-  ["She ____ (know) her best friend since 2019.",["has known"]]],
  koreksi:[
   ["[My father work] [at the factory] [near the station] [with my uncle] every day.","A",["My father works","works"]],
   ["[My cousin] [and I] [have seen] [that film] yesterday.","C",["saw"]],
   ["[Look!] [The baby] [in the pram] [cries].","D",["is crying"]],
   ["[Rudi] [has] [never] [rode a motorcycle].","D",["ridden a motorcycle","ridden"]],
   ["By the time I woke up, [my mother] [had] [already] [go to the market].","D",["gone to the market","gone"]]],
+ pilihan:[
+  ["Rina ____ (not / like) spicy food.",["don't like","doesn't like","doesn't likes","isn't like"],1],
+  ["Two days ago, the technician ____ (replace) the old sensor.",["has replaced","replace","replaces","replaced"],3],
+  ["Look! The students ____ (run) to the canteen.",["are running","run","is running","are runing"],0],
+  ["When the power failed, the operators ____ (still / calibrate) the gauges.",["was still calibrating","still calibrated","were still calibrating","are still calibrating"],2],
+  ["By the time the inspector arrived, we ____ (already / clean) the machines.",["have already cleaned","already cleaned","had already clean","had already cleaned"],3],
+  ["She ____ (just / leave) the office.",["has just left","have just left","has just leaved","is just leaving"],0],
+  ["At 8 p.m. tomorrow, I ____ (still / study) for the test, so don't call me.",["will still study","will be still study","will still be studying","am still studying"],2],
+  ["By the end of this year, this factory ____ (produce) one million parts.",["will produced","will have produced","will has produced","has produced"],1],
+  ["Don't worry, I ____ (carry) those tools for you.",["will carry","carried","will carrying","am carry"],0],
+  ["She ____ (know) her best friend since 2019.",["knows","has knew","have known","has known"],3]],
  dialog:[
   {judul:"Dialogue 1 · Practical exam day",baris:[["Bu Ana","Why are you still here? The bell rang ten minutes ago."],["Rudi","Sorry, Bu. I ____ (wait) for Andi. He is still in the lab.",["am waiting","'m waiting"]],["Bu Ana","____ (he / finish) his practical test yet?",["Has he finished"]],["Rudi","Yes, he ____ (finish) it at 11, but Pak Budi asked him to clean the lathe.",["finished"]],["Bu Ana","I see. By 1 o'clock he will have cleaned it, I'm sure. Wait for him in the canteen."]]},
   {judul:"Dialogue 2 · A phone call",baris:[["Andi","Hi, Rudi. I knocked on your door at 7 this morning, but nobody opened it. ____ (you / still / sleep)?",["Were you still sleeping"]],["Rudi","Yes, sorry. By the time you came, I had already switched off my phone."],["Andi","OK. I'll come again at 4 this afternoon. Will you be at home?"],["Rudi","Yes, but I ____ (still / wash) my motorcycle at 4. Just come in through the gate.",["will still be washing"]]]}]},
 
 {nama:"Set B",
- isian:[
-  ["Pak Budi ____ (not / drink) coffee in the morning.",["does not drink","doesn't drink"]],
-  ["Last night my brother ____ (fix) the broken fan.",["fixed"]],
-  ["Listen! Somebody ____ (play) the guitar in the music room.",["is playing"]],
-  ["When the alarm rang, the operator ____ (still / test) the engine.",["was still testing"]],
-  ["By the time the guests arrived, my aunt ____ (already / cook) all the food.",["had already cooked"]],
-  ["The parcel ____ (just / arrive) at the office.",["has just arrived"]],
-  ["At 2 p.m. tomorrow, we ____ (still / assemble) the frames, so please come later.",["will still be assembling"]],
-  ["By 5 p.m., the welders ____ (finish) the gate.",["will have finished"]],
-  ["I promise I ____ (return) your book tomorrow.",["will return","'ll return","am going to return","'m going to return"]],
-  ["My uncle ____ (have) that old motorcycle since 2010.",["has had"]]],
  koreksi:[
   ["[The canteen open] [at seven] [in] [the morning] every day.","A",["The canteen opens","opens"]],
   ["[Pak Joko] [has bought] [a new lathe] [for the workshop] last month.","B",["bought"]],
   ["Listen! [The engine] [in the next room] [makes] [a strange noise].","C",["is making"]],
   ["[Andi] [has] [just] [wrote the report].","D",["written the report","written"]],
   ["By the time the shop opened, [a long queue] [had] [already] [form].","D",["formed"]]],
+ pilihan:[
+  ["Pak Budi ____ (not / drink) coffee in the morning.",["doesn't drinks","don't drink","doesn't drink","isn't drink"],2],
+  ["Last night my brother ____ (fix) the broken fan.",["fixed","has fixed","fixes","was fix"],0],
+  ["Listen! Somebody ____ (play) the guitar in the music room.",["plays","are playing","is play","is playing"],3],
+  ["When the alarm rang, the operator ____ (still / test) the engine.",["was still testing","were still testing","still tested","is still testing"],0],
+  ["By the time the guests arrived, my aunt ____ (already / cook) all the food.",["has already cooked","had already cooked","had already cook","already cooked"],1],
+  ["The parcel ____ (just / arrive) at the office.",["have just arrived","just arrives","has just arrived","has just arrive"],2],
+  ["At 2 p.m. tomorrow, we ____ (still / assemble) the frames, so please come later.",["will still assemble","will still be assembling","will still be assemble","are still assembling"],1],
+  ["By 5 p.m., the welders ____ (finish) the gate.",["will have finished","will has finished","will finished","have finished"],0],
+  ["I promise I ____ (return) your book tomorrow.",["returned","will returning","will return","am return"],2],
+  ["My uncle ____ (have) that old motorcycle since 2010.",["has have","has had","have had","had"],1]],
  dialog:[
   {judul:"Dialogue 1 · At the bus stop",baris:[["Rina","Why are you running?"],["Andi","The bus ____ (come)! Look, it's at the corner.",["is coming"]],["Rina","Relax. ____ (you / buy) your ticket yet?",["Have you bought"]],["Andi","Yes, I ____ (buy) it this morning at the office.",["bought"]],["Rina","Good. By 7, we will have reached school, so we won't be late."]]},
   {judul:"Dialogue 2 · Monday morning",baris:[["Sinta","I saw your light on at 11 last night. ____ (you / still / study)?",["Were you still studying"]],["Rudi","Yes. By the time you passed, I had already read half the book."],["Sinta","Wow. Will you be free at 4 this afternoon?"],["Rudi","No, I ____ (still / read) at 4. Come at 6.",["will still be reading"]]]}]},
 
 {nama:"Set C",
- isian:[
-  ["Our teacher ____ (not / give) homework on Fridays.",["does not give","doesn't give"]],
-  ["Yesterday the welders ____ (finish) the new gate.",["finished"]],
-  ["Look! The technician ____ (climb) the ladder.",["is climbing"]],
-  ["When the guard came, the boys ____ (still / play) cards.",["were still playing"]],
-  ["By the time the bus came, Rina ____ (already / leave) the station.",["had already left"]],
-  ["I ____ (never / see) a real volcano.",["have never seen","'ve never seen"]],
-  ["At 7 p.m. tonight, my family ____ (still / have) dinner, so call me at 8.",["will still be having"]],
-  ["By next Monday, the mechanic ____ (repair) all three trucks.",["will have repaired"]],
-  ["I promise I ____ (not / be) late again.",["will not be","won't be","am not going to be","'m not going to be"]],
-  ["Pak Joko ____ (know) the principal for twenty years.",["has known"]]],
  koreksi:[
   ["[My cousin work] [as] [a nurse] [in Solo] every day.","A",["My cousin works","works"]],
   ["[The students] [have visited] [the museum] [in Semarang] last week.","B",["visited"]],
   ["Look! [The students] [in the yard] [play] [football].","C",["are playing"]],
   ["[She has wrote] [three] [letters] [to her friends] today.","A",["She has written","has written"]],
   ["[Andi] [had] [never] [drove a car] before that day.","D",["driven a car","driven"]]],
+ pilihan:[
+  ["Our teacher ____ (not / give) homework on Fridays.",["don't give","doesn't gives","doesn't give","isn't give"],2],
+  ["Yesterday the welders ____ (finish) the new gate.",["have finished","finished","finish","were finish"],1],
+  ["Look! The technician ____ (climb) the ladder.",["is climbing","climbs","are climbing","is climb"],0],
+  ["When the guard came, the boys ____ (still / play) cards.",["was still playing","still play","were still played","were still playing"],3],
+  ["By the time the bus came, Rina ____ (already / leave) the station.",["had already left","has already left","had already leaved","already left"],0],
+  ["I ____ (never / see) a real volcano.",["have never saw","has never seen","have never seen","never see"],2],
+  ["At 7 p.m. tonight, my family ____ (still / have) dinner, so call me at 8.",["will still have","will still be having","will still be have","is still having"],1],
+  ["By next Monday, the mechanic ____ (repair) all three trucks.",["will repaired","will has repaired","has repaired","will have repaired"],3],
+  ["I promise I ____ (not / be) late again.",["won't be","won't being","don't be","wasn't"],0],
+  ["Pak Joko ____ (know) the principal for twenty years.",["knows","has known","has knew","have known"],1]],
  dialog:[
   {judul:"Dialogue 1 · Before the practical test",baris:[["Bu Ana","Where is Rudi? The test starts in five minutes."],["Andi","He ____ (change) into his overalls in the locker room.",["is changing"]],["Bu Ana","____ (he / bring) his safety goggles yet?",["Has he brought"]],["Andi","Yes, he ____ (put) them in his bag an hour ago.",["put"]],["Bu Ana","Good. By 10, everyone will have finished the first task, I hope."]]},
   {judul:"Dialogue 2 · The phone call",baris:[["Rudi","Hi, Andi. I sent you a message at 10 last night. ____ (you / still / drive) home?",["Were you still driving"]],["Andi","Yes, sorry. By the time I got home, my phone had already died."],["Rudi","OK. Will you be at the workshop at 5 tomorrow?"],["Andi","Yes, but I ____ (still / fix) the compressor at 5. Just come in.",["will still be fixing"]]]}]},
 
 {nama:"Set D",
- isian:[
-  ["Bu Maria ____ (not / live) far from the school.",["does not live","doesn't live"]],
-  ["The students ____ (clean) the workshop yesterday afternoon.",["cleaned"]],
-  ["Look! Pak Joko ____ (wave) at us from the gate.",["is waving"]],
-  ["When the teacher came in, the students ____ (still / talk).",["were still talking"]],
-  ["By the time the doctor came, the patient ____ (already / wake) up.",["had already woken"]],
-  ["Rina ____ (just / finish) her welding test.",["has just finished"]],
-  ["At 11 a.m. tomorrow, the students ____ (still / take) the written exam.",["will still be taking"]],
-  ["By the end of the semester, we ____ (read) five English books.",["will have read"]],
-  ["It's cold in here. I ____ (close) the window.",["will close","'ll close","am going to close","'m going to close"]],
-  ["My grandparents ____ (own) this shop since 1998.",["have owned"]]],
  koreksi:[
   ["[My uncle] [work] [at the factory] [near our school] every day.","B",["works"]],
   ["[My family] [has moved] [to] [a new house] last year.","B",["moved"]],
   ["[Listen!] [Somebody] [in the corridor] [knocks] on the door.","D",["is knocking"]],
   ["[They] [have] [already] [ate lunch].","D",["eaten lunch","eaten"]],
   ["By the time we arrived, [the shop] [had] [already] [close].","D",["closed"]]],
+ pilihan:[
+  ["Bu Maria ____ (not / live) far from the school.",["doesn't live","don't live","doesn't lives","isn't live"],0],
+  ["The students ____ (clean) the workshop yesterday afternoon.",["have cleaned","clean","cleaned","were clean"],2],
+  ["Look! Pak Joko ____ (wave) at us from the gate.",["waves","is waving","are waving","is wave"],1],
+  ["When the teacher came in, the students ____ (still / talk).",["was still talking","still talked","are still talking","were still talking"],3],
+  ["By the time the doctor came, the patient ____ (already / wake) up.",["has already woken","had already woke","had already woken","already woke"],2],
+  ["Rina ____ (just / finish) her welding test.",["has just finished","have just finished","has just finish","just finishes"],0],
+  ["At 11 a.m. tomorrow, the students ____ (still / take) the written exam.",["will still take","will still be taking","will still be take","are still taking"],1],
+  ["By the end of the semester, we ____ (read) five English books.",["will read","will has read","have read","will have read"],3],
+  ["It's cold in here. I ____ (close) the window.",["closed","will close","will closing","am close"],1],
+  ["My grandparents ____ (own) this shop since 1998.",["have owned","has owned","owned","own"],0]],
  dialog:[
   {judul:"Dialogue 1 · At the workshop gate",baris:[["Guard","Why are you late, Andi?"],["Andi","Sorry, sir. My motorcycle broke down. My brother ____ (fix) it right now.",["is fixing"]],["Guard","____ (you / report) to Pak Budi yet?",["Have you reported"]],["Andi","Yes, I ____ (call) him ten minutes ago.",["called"]],["Guard","Good. By 8, the gate will have closed, so hurry up."]]},
   {judul:"Dialogue 2 · Text message",baris:[["Rina","I rang the doorbell at 6 this morning. ____ (you / still / sleep)?",["Were you still sleeping"]],["Sinta","Yes, sorry. By the time you came, my alarm had already rung twice, but I didn't hear it."],["Rina","OK. Are you free at 5 this afternoon?"],["Sinta","Not really. I ____ (still / help) my mother at the shop at 5.",["will still be helping"]]]}]},
 
 {nama:"Set E",
- isian:[
-  ["My parents ____ (not / work) on Sundays.",["do not work","don't work"]],
-  ["A week ago, the school ____ (hold) a flag ceremony.",["held"]],
-  ["Be quiet! The baby ____ (sleep).",["is sleeping"]],
-  ["When the manager came in, the workers ____ (still / have) their break.",["were still having"]],
-  ["By the time I got to the station, the train ____ (already / leave).",["had already left"]],
-  ["The technician ____ (not / check) the compressor yet.",["has not checked","hasn't checked"]],
-  ["At 9 a.m. tomorrow, Pak Budi ____ (still / teach) class X, so wait outside.",["will still be teaching"]],
-  ["By 2030, my brother ____ (open) his own workshop.",["will have opened"]],
-  ["Don't worry, I ____ (lend) you my calculator.",["will lend","'ll lend","am going to lend","'m going to lend"]],
-  ["Rina ____ (have) that phone for three years.",["has had"]]],
  koreksi:[
   ["[Water boil] [at] [100 degrees] [Celsius].","A",["Water boils","boils"]],
   ["[Pak Budi] [has repaired] [my motorcycle] [at his house] two days ago.","B",["repaired"]],
   ["Look! [The cat] [on the roof] [chases] [a bird].","C",["is chasing"]],
   ["[Rina] [has] [never] [drank coconut water].","D",["drunk coconut water","drunk"]],
   ["[She] [had] [already] [went home] before I called.","D",["gone home","gone"]]],
+ pilihan:[
+  ["My parents ____ (not / work) on Sundays.",["doesn't work","don't works","don't work","aren't work"],2],
+  ["A week ago, the school ____ (hold) a flag ceremony.",["holded","held","has held","holds"],1],
+  ["Be quiet! The baby ____ (sleep).",["sleeps","are sleeping","is sleep","is sleeping"],3],
+  ["When the manager came in, the workers ____ (still / have) their break.",["were still having","was still having","still had","are still having"],0],
+  ["By the time I got to the station, the train ____ (already / leave).",["has already left","had already leaved","had already left","already leaves"],2],
+  ["The technician ____ (not / check) the compressor yet.",["hasn't checked","haven't checked","hasn't check","didn't checked"],0],
+  ["At 9 a.m. tomorrow, Pak Budi ____ (still / teach) class X, so wait outside.",["will still teach","will still be teach","is still teaching","will still be teaching"],3],
+  ["By 2030, my brother ____ (open) his own workshop.",["will have opened","will has opened","will opened","has opened"],0],
+  ["Don't worry, I ____ (lend) you my calculator.",["lent","will lending","will lend","am lend"],2],
+  ["Rina ____ (have) that phone for three years.",["has have","has had","have had","had"],1]],
  dialog:[
   {judul:"Dialogue 1 · Project day",baris:[["Bu Ana","Why is everyone outside the lab?"],["Rudi","The technician ____ (repair) the compressor right now, Bu.",["is repairing"]],["Bu Ana","____ (he / find) the problem yet?",["Has he found"]],["Rudi","Yes, he ____ (find) a broken valve an hour ago.",["found"]],["Bu Ana","Good. By 2, he will have replaced it, I'm sure. Go back in at 2."]]},
   {judul:"Dialogue 2 · A voice note",baris:[["Sinta","I knocked on your door at 10 last night. ____ (you / still / draw)?",["Were you still drawing"]],["Dina","Yes, sorry. By the time you knocked, I had already put on my headphones."],["Sinta","OK. Will you be at the library at 3 tomorrow?"],["Dina","Yes, but I ____ (still / draw) at 3. Sit next to me.",["will still be drawing"]]]}]},
 
 {nama:"Set F",
- isian:[
-  ["Our neighbours ____ (not / own) a car.",["do not own","don't own"]],
-  ["Yesterday morning, the electrician ____ (install) a new lamp in the lab.",["installed"]],
-  ["Look! The crane ____ (lift) a huge steel beam.",["is lifting"]],
-  ["When the lights went out, I ____ (still / weld) the frame.",["was still welding"]],
-  ["By the time the teacher returned, the students ____ (already / tidy) the classroom.",["had already tidied"]],
-  ["I ____ (never / eat) durian in my life.",["have never eaten","'ve never eaten"]],
-  ["At noon tomorrow, the painters ____ (still / paint) the fence, so don't touch it.",["will still be painting"]],
-  ["By next month, our class ____ (complete) the bench-work project.",["will have completed"]],
-  ["Wait here. I ____ (get) the first-aid kit.",["will get","'ll get","am going to get","'m going to get"]],
-  ["My father ____ (be) a welder for fifteen years.",["has been"]]],
  koreksi:[
   ["[This machine] [need] [new oil] [and a filter] every month.","B",["needs"]],
   ["[The principal] [has given] [a speech] [in the hall] last Monday.","B",["gave"]],
   ["Look! [The smoke] [from the engine] [gets] [thicker].","C",["is getting"]],
   ["[My brother] [has] [just] [broke the window].","D",["broken the window","broken"]],
   ["When we reached the hall, [the ceremony] [had] [already] [began].","D",["begun"]]],
+ pilihan:[
+  ["Our neighbours ____ (not / own) a car.",["doesn't own","don't own","don't owns","aren't own"],1],
+  ["Yesterday morning, the electrician ____ (install) a new lamp in the lab.",["has installed","installs","installed","was install"],2],
+  ["Look! The crane ____ (lift) a huge steel beam.",["is lifting","lifts","are lifting","is lift"],0],
+  ["When the lights went out, I ____ (still / weld) the frame.",["were still welding","still welded","am still welding","was still welding"],3],
+  ["By the time the teacher returned, the students ____ (already / tidy) the classroom.",["have already tidied","had already tidied","had already tidy","already tidied"],1],
+  ["I ____ (never / eat) durian in my life.",["have never ate","has never eaten","never eat","have never eaten"],3],
+  ["At noon tomorrow, the painters ____ (still / paint) the fence, so don't touch it.",["will still be painting","will still paint","will still be paint","are still painting"],0],
+  ["By next month, our class ____ (complete) the bench-work project.",["will completed","will have completed","will has completed","has completed"],1],
+  ["Wait here. I ____ (get) the first-aid kit.",["got","will getting","am get","will get"],3],
+  ["My father ____ (be) a welder for fifteen years.",["has been","have been","is","has be"],0]],
  dialog:[
   {judul:"Dialogue 1 · In the computer lab",baris:[["Pak Budi","Why isn't the projector on?"],["Sinta","Rudi ____ (connect) the cable right now, Pak.",["is connecting"]],["Pak Budi","____ (you / open) the windows yet?",["Have you opened"]],["Sinta","Yes, I ____ (open) them five minutes ago.",["opened"]],["Pak Budi","Good. By 9, we will have started the presentation, I hope."]]},
   {judul:"Dialogue 2 · A chat message",baris:[["Dina","I waved at you from the bus at 5 yesterday, but you didn't see me. ____ (you / still / wait) for your father?",["Were you still waiting"]],["Rina","Yes. By the time he came, the rain had already started."],["Dina","Poor you. Will you be at the library at 2 tomorrow?"],["Rina","Yes, but I ____ (still / finish) my drawing at 2. Sit with me.",["will still be finishing"]]]}]}
 ];
 
-/* bangun array soal 20 item per paket dari definisi di atas */
+/* bangun array soal 20 item per paket: koreksi → pilihan ganda → dialog */
 const BANK_SOAL=PAKET.map(p=>{
   const soal=[];
-  p.isian.forEach(x=>soal.push({t:"isian",q:x[0],j:x[1]}));
   p.koreksi.forEach(x=>soal.push({t:"koreksi",q:x[0],w:x[1],j:x[2]}));
+  p.pilihan.forEach(x=>soal.push({t:"pilihan",q:x[0],o:x[1],k:x[2]}));
   p.dialog.forEach((d,di)=>d.baris.forEach((b,bi)=>{ if(b[2]) soal.push({t:"dialog",q:b[1],j:b[2],di,bi}); }));
   return {nama:p.nama,dialog:p.dialog,soal};
 });
@@ -435,7 +445,7 @@ const BANK_SOAL=PAKET.map(p=>{
    ========================================================= */
 const KONFIG={
   judul:"Remedial Exam — Tenses (Simple, Continuous, Perfect)",
-  deskripsi:"20 items in three sections: 10 fill in the blank, 5 error correction, 5 dialogue. The tense of each question is shown on the right. Each student gets one of six sets at random; after a reset, a set that has not been done yet.",
+  deskripsi:"20 items in three sections: 5 error correction, 10 multiple choice, 5 dialogue. The tense of each question is shown on the right. Each student gets one of six sets at random; after a reset, a set that has not been done yet.",
   durasiMenit:60,
   maksPelanggaran:3,
   acakPaket:true,          // true = paket acak, dan setelah reset selalu paket yang belum pernah dikerjakan
@@ -449,7 +459,7 @@ const KONFIG={
   sandiKode:[121,108,116,108,107,112,124,104,122],
   /* sandi tombol reset (guru): kode = kode huruf + 7. Sandi saat ini: remediuas123 */
   sandiResetKode:[121,108,116,108,107,112,124,104,122,56,57,58],
-  idUjian:"remedi-uas-tenses",
+  idUjian:"remedi-uas-tenses-v2",
   kunciReset:"",
   simpanProgres:true,
   refreshJadiPelanggaran:true,
@@ -469,6 +479,7 @@ const jamSekarang=()=>new Date().toLocaleTimeString("id-ID",{hour12:false});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const hint=s=>esc(s).replace(/\(([^)]+)\)/g,'<span class="hint">($1)</span>');
 const polos=s=>s.replace(/\[([^\]]+)\]/g,"$1");
+const HURUF="ABCD";
 
 $("judulKuis").textContent=KONFIG.judul; $("kopJudul").textContent=KONFIG.judul; $("deskripsiKuis").textContent=KONFIG.deskripsi;
 $("durasiTeks").textContent=KONFIG.durasiMenit;
@@ -478,11 +489,11 @@ const acak=a=>{for(let i=a.length-1;i>0;i--){const k=Math.floor(Math.random()*(i
 
 const KONTRAKSI={"haven't":"have not","hasn't":"has not","hadn't":"had not","didn't":"did not","doesn't":"does not","don't":"do not","won't":"will not","isn't":"is not","aren't":"are not","wasn't":"was not","weren't":"were not","i'm":"i am","i'll":"i will","i've":"i have","we'll":"we will","i'd":"i had","he'd":"he had","she'd":"she had","they'd":"they had","you'd":"you had","we'd":"we had"};
 const norm=s=>String(s??"").toLowerCase().replace(/[\u2019\u2018`\u00b4]/g,"'").replace(/[.!?,]+$/,"").replace(/\s+/g," ").trim().split(" ").map(w=>KONTRAKSI[w]||w).join(" ");
-const terjawab=i=>{const j=S.jawaban[i]; if(j==null) return false; if(S.soal[i].t==="koreksi") return !!(j.l&&String(j.v||"").trim()); return String(j).trim()!=="";};
-const benarkah=i=>{const s=S.soal[i],j=S.jawaban[i]; if(!terjawab(i)) return false; if(s.t==="koreksi") return j.l===s.w&&s.j.some(k=>norm(k)===norm(j.v)); return s.j.some(k=>norm(k)===norm(j));};
-const teksJawab=i=>{const s=S.soal[i],j=S.jawaban[i]; if(!terjawab(i)) return "-"; return s.t==="koreksi"?`${j.l} → ${String(j.v).trim()}`:String(j).trim();};
-const teksKunci=s=>s.t==="koreksi"?`${s.w} → ${s.j[0]}`:s.j[0];
-const labelTipe=s=>s.t==="isian"?"Fill in the blank":s.t==="koreksi"?"Find & correct the error":"Dialogue";
+const terjawab=i=>{const s=S.soal[i],j=S.jawaban[i]; if(j==null) return false; if(s.t==="pilihan") return Number.isInteger(j)&&j>=0&&j<s.o.length; if(s.t==="koreksi") return !!(j.l&&String(j.v||"").trim()); return String(j).trim()!=="";};
+const benarkah=i=>{const s=S.soal[i],j=S.jawaban[i]; if(!terjawab(i)) return false; if(s.t==="pilihan") return j===s.k; if(s.t==="koreksi") return j.l===s.w&&s.j.some(k=>norm(k)===norm(j.v)); return s.j.some(k=>norm(k)===norm(j));};
+const teksJawab=i=>{const s=S.soal[i],j=S.jawaban[i]; if(!terjawab(i)) return "-"; if(s.t==="pilihan") return `${HURUF[j]}. ${s.o[j]}`; return s.t==="koreksi"?`${j.l} → ${String(j.v).trim()}`:String(j).trim();};
+const teksKunci=s=>s.t==="pilihan"?`${HURUF[s.k]}. ${s.o[s.k]}`:s.t==="koreksi"?`${s.w} → ${s.j[0]}`:s.j[0];
+const labelTipe=s=>s.t==="pilihan"?"Multiple choice":s.t==="koreksi"?"Find & correct the error":"Dialogue";
 
 /* =========================================================
    PENJELASAN + LABEL TENSE — dibuat otomatis per nomor asli (1–20)
@@ -499,24 +510,24 @@ const TENSE={
   FP:{nama:"Future Perfect",rumus:"will have + V3",guna:"actions that will be finished before a certain point in the future"}
 };
 const INFO_NOMOR=[
-  /* SECTION A · 1–10 */
-  ["SPr","Negative: do not / does not + V1. After does not, the verb loses its -s (doesn't eats ✗)."],
-  ["SPa","A finished time in the past (ago, last …, yesterday) → V2. Regular verbs take -ed; irregular verbs have their own V2 form (hold → held, ride → rode)."],
-  ["PrC","Look! / Listen! / Be quiet! tell you the action is happening right now."],
-  ["PaC","A shorter past action (when …) happened in the middle of it. 'still' goes after was/were: was/were still + V-ing."],
-  ["PaP","Two past actions: the one that happened first takes had + V3. 'already' goes between had and V3."],
-  ["PrP","No finished time is mentioned. just / already / never go between has/have and V3; 'yet' goes at the end of negatives and questions."],
-  ["FC","A specific future time + 'still' = the action will be in the middle of happening then: will still be + V-ing."],
-  ["FP","'By + a future time' means finished before that point: will have + V3."],
-  ["SF","A promise, offer, prediction or a decision made at the moment of speaking → will + V1. Negative: will not (won't) + V1."],
-  ["PrP","since + starting point / for + length of time → it started in the past and is still true now: has/have + V3."],
-  /* SECTION B · 11–15 */
+  /* SECTION A · 1–5 (error correction) */
   ["SPr","A singular subject (he, she, it, my father, the canteen, water) needs V1 + s/es. I / you / we / they use V1 only."],
   ["SPa","A finished past time (last night, last month, two days ago) can't go with Present Perfect. Use V2."],
   ["PrC","Look! / Listen! / Be quiet! show it is happening now, so Simple Present is wrong here."],
   ["PrP","After has/have you need V3 (past participle), not V2: written, ridden, eaten, drunk, broken."],
   ["PaP","After had you need V3, not V1 or V2: had already gone, had already closed."],
-  /* SECTION C · 16–20 */
+  /* SECTION B · 6–15 (multiple choice) */
+  ["SPr","Negative: do not / does not + V1. Use doesn't with he/she/it and don't with I/you/we/they. After doesn't, the verb loses its -s (doesn't likes ✗)."],
+  ["SPa","A finished time in the past (ago, last …, yesterday) → V2. Regular verbs take -ed; irregular verbs have their own V2 form (hold → held, ride → rode)."],
+  ["PrC","Look! / Listen! / Be quiet! tell you the action is happening right now: am / is / are + V-ing."],
+  ["PaC","A shorter past action (when …) happened in the middle of it. Use was with I/he/she/it and were with you/we/they; 'still' goes after was/were."],
+  ["PaP","Two past actions: the one that happened first takes had + V3. 'already' goes between had and V3."],
+  ["PrP","No finished time is mentioned. has with he/she/it, have with I/you/we/they; just / already / never go between has/have and V3."],
+  ["FC","A specific future time + 'still' = the action will be in the middle of happening then: will still be + V-ing."],
+  ["FP","'By + a future time' means finished before that point: will have + V3 (never 'will has')."],
+  ["SF","A promise, offer, prediction or a decision made at the moment of speaking → will + V1 (not will + V-ing). Negative: will not (won't) + V1."],
+  ["PrP","since + starting point / for + length of time → it started in the past and is still true now: has/have + V3."],
+  /* SECTION C · 16–20 (dialogue) */
   ["PrC","The speaker describes what is happening at this moment → am / is / are + V-ing."],
   ["PrP","Question with 'yet' → Have / Has + subject + V3 … yet?"],
   ["SPa","The answer gives a finished past time (an hour ago, this morning, at 11) → V2."],
@@ -563,6 +574,9 @@ function jelaskan(s){
     const bag=[...s.q.matchAll(/\[([^\]]+)\]/g)].map(m=>m[1]);
     const salah=bag["ABCD".indexOf(s.w)]||"";
     isi+=`<p><span class="lbl">Error</span>Part ${esc(s.w)}: <em>${esc(salah)}</em> → <em>${esc(s.j[0])}</em></p>`;
+  } else if(s.t==="pilihan"){
+    const h=s.q.match(/\(([^)]+)\)/); const v=h?h[1].split("/").pop().trim():"";
+    isi+=`<p><span class="lbl">Answer</span>${v?`(${esc(v)}) → `:""}<em>${esc(HURUF[s.k])}. ${esc(s.o[s.k])}</em></p>`;
   } else {
     const h=s.q.match(/\(([^)]+)\)/); const v=h?h[1].split("/").pop().trim():"";
     const alt=s.j.slice(1).filter(x=>!x.startsWith("'"));
@@ -622,9 +636,11 @@ window.addEventListener("beforeunload",e=>{ if((S.sandiOk||S.mulai)&&!S.selesai&
 function renderSoal(){
   const i=S.indeks,s=S.soal[i],total=S.soal.length,box=$("isiSoal");
   $("nomor").textContent=`Question ${i+1} of ${total} · ${labelTipe(s)}`;
-  if(s.t==="isian"){
-    box.innerHTML=`<div class="pertanyaan q-baris"><div class="q-teks">${hint(s.q).replace(/____/g,"______")}</div>${tagTense(s)}</div><div class="isian"><input type="text" id="jwb" autocomplete="off" spellcheck="false" placeholder="Type only the words for the blank" value="${esc(S.jawaban[i]??"")}"><div class="petunjuk">Example: <em>has just left</em>, <em>were still waiting</em>, <em>will have finished</em>, <em>did you buy</em>.</div></div>`;
-    pasangInput($("jwb"),v=>{S.jawaban[i]=v;});
+  if(s.t==="pilihan"){
+    const pilih=S.jawaban[i];
+    const opsi=s.o.map((o,oi)=>`<button type="button" class="opsi-btn ${pilih===oi?"sel":""}" data-o="${oi}"><span class="huruf">${HURUF[oi]}</span><span>${esc(o)}</span></button>`).join("");
+    box.innerHTML=`<div class="pertanyaan q-baris"><div class="q-teks">${hint(s.q).replace(/____/g,"______")}</div>${tagTense(s)}</div><div class="opsi">${opsi}</div><div class="petunjuk">Choose the <em>correct verb form</em> for the blank. You can change your choice before submitting.</div>`;
+    box.querySelectorAll(".opsi-btn").forEach(b=>b.addEventListener("click",()=>{ S.jawaban[i]=Number(b.dataset.o); box.querySelectorAll(".opsi-btn").forEach(x=>x.classList.toggle("sel",x===b)); renderNav(); simpanProgres(); }));
   } else if(s.t==="koreksi"){
     const j=S.jawaban[i]||{l:"",v:""}; let k=0;
     const kal=esc(s.q).replace(/\[([^\]]+)\]/g,(m,g)=>{const L="ABCD"[k++];return `<button type="button" class="seg ${j.l===L?"sel":""}" data-l="${L}"><small>${L}</small>${g}</button>`;});
@@ -671,7 +687,7 @@ function renderHasil(cara,durasi){
   $("kunciInfo").textContent=terbuka?"":`Correct answers and explanations are locked: ${kosongAkhir} question${kosongAkhir>1?"s were":" was"} left blank. They only open when every question is answered.`;
   $("rekapJawaban").innerHTML=S.soal.map((s,i)=>{ const st=!terjawab(i)?"kosong":benarkah(i)?"ok":"salah"; const tanda=st==="ok"?"\u2713":st==="salah"?"\u2715":"\u2013"; let ket=!terjawab(i)?"Not answered":`Your answer: ${esc(teksJawab(i))}`; if(terbuka&&KONFIG.tampilkanKunci&&st!=="ok") ket+=` \u00b7 Correct: ${esc(teksKunci(s))}`; const pj=terbuka&&KONFIG.tampilkanPenjelasan?jelaskan(s):""; return `<div class="rekap-item"><span class="tanda ${st}">${tanda}</span><div class="rekap-isi"><div>${i+1}. ${esc(polos(s.q))}${tagTense(s,true)}</div><div class="ket">${ket}</div>${pj}</div></div>`; }).join("");
   const pk=KONFIG.paket.find(p=>p.nama===S.paket);
-  S.detail=S.soal.map((s,i)=>({no:s.asli+1,tipe:s.t==="isian"?"Isian":s.t==="koreksi"?"Koreksi":"Dialog",soal:polos(s.q),jawaban:teksJawab(i),kunci:teksKunci(pk.soal[s.asli]),benar:benarkah(i)?1:0})).sort((a,b)=>a.no-b.no);
+  S.detail=S.soal.map((s,i)=>({no:s.asli+1,tipe:s.t==="pilihan"?"Pilihan":s.t==="koreksi"?"Koreksi":"Dialog",soal:polos(s.q),jawaban:teksJawab(i),kunci:teksKunci(pk.soal[s.asli]),benar:benarkah(i)?1:0})).sort((a,b)=>a.no-b.no);
   const salah=S.detail.filter(d=>!d.benar);
   S.jawabanTeks=salah.map(d=>`${d.no}:${d.jawaban}`).join(" | ");
   S.salahNomor=salah.map(d=>d.no).join(", ");
@@ -710,7 +726,7 @@ function simpanNanti(){ clearTimeout(S.tundaSimpan); S.tundaSimpan=setTimeout(si
 window.addEventListener("pagehide",simpanProgres);
 function buatRencana(){ const iPaket=pilihPaket(); const urut=KONFIG.paket[iPaket].soal.map((_,i)=>i); if(KONFIG.acakSoal) acak(urut); return {paket:iPaket,urut}; }
 function rencanaSah(r){ const pk=r&&KONFIG.paket[r.paket]; return !!(pk&&Array.isArray(r.urut)&&r.urut.length===pk.soal.length); }
-function terapkanRencana(r){ const pk=KONFIG.paket[r.paket]||KONFIG.paket[0]; S.rencana=r; S.paket=pk.nama; S.soal=r.urut.map(i=>({...pk.soal[i],asli:i})); $("infoSoal").textContent=`${S.soal.length} questions: 10 fill in, 5 error correction, 5 dialogue`; $("kopJudul").textContent=`${KONFIG.judul} \u00b7 ${S.paket}`; }
+function terapkanRencana(r){ const pk=KONFIG.paket[r.paket]||KONFIG.paket[0]; S.rencana=r; S.paket=pk.nama; S.soal=r.urut.map(i=>({...pk.soal[i],asli:i})); $("infoSoal").textContent=`${S.soal.length} questions: 5 error correction, 10 multiple choice, 5 dialogue`; $("kopJudul").textContent=`${KONFIG.judul} \u00b7 ${S.paket}`; }
 function cekReset(){ const q=new URLSearchParams(location.search); if(!q.has("reset-exam")) return null; const diberi=q.get("reset-exam")||"", perlu=String(KONFIG.kunciReset||""); const sah=perlu===""||diberi===perlu; if(sah) hapusSimpanan(); q.delete("reset-exam"); const sisa=q.toString(); try{ history.replaceState(null,"",location.pathname+(sisa?"?"+sisa:"")+location.hash); }catch(e){} return sah?"ok":"gagal"; }
 function tampilkanLanjut(){ const jml=S.soal.filter((_,j)=>terjawab(j)).length; $("lanjutNama").textContent=S.nama||"-"; $("lanjutKelas").textContent=S.kelas||"-"; $("lanjutJawab").textContent=`${jml} of ${S.soal.length}`; $("lanjutWaktu").textContent=fmtWaktu(sisaDetikSekarang()); $("lanjutPelanggaran").textContent=`${S.pelanggaran.length} of ${KONFIG.maksPelanggaran}`; $("lanjutCatatan").textContent=KONFIG.refreshJadiPelanggaran?"The clock keeps running while the page is closed, and reloading this page is recorded as a violation.":"The clock keeps running while the page is closed."; $("waktu").textContent=fmtWaktu(sisaDetikSekarang()); tampilkan("layarLanjut"); }
 function tampilkanTerkunci(d){ S.selesai=true; $("kunciSkor").textContent=d.skor??0; const dikunci=String(d.cara||"").startsWith("Locked"); $("kunciSkorKotak").classList.toggle("dikunci",dikunci); $("kunciStatus").textContent=d.cara||"Submitted"; $("kunciStatus").className="status "+(dikunci?"dikunci":"selesai"); $("kunciMeta").textContent=`${d.nama} \u00b7 ${d.kelas} \u00b7 ${S.paket} \u00b7 ${d.benar??0} of ${d.total??S.soal.length} correct`+(d.durasi?` \u00b7 ${d.durasi} used`:""); $("kunciPelanggaran").textContent=`${(d.pelanggaran||[]).length} violation${(d.pelanggaran||[]).length===1?"":"s"} recorded`; S.ringkasan=d.ringkasan||""; $("kopStatus").hidden=true; tampilkan("layarTerkunci"); }
