@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google" content="notranslate">
+<meta name="googlebot" content="notranslate">
+<meta http-equiv="Content-Language" content="en">
+<title>Remedial Exam · Tenses — SMK Mikael</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--ungu:#4A1A6B;--ungu2:#6B3A91;--unguT:#EFE7F7;--merah:#B3192B;--merahT:#FBE7E9;--bg:#F4F1EC;--kartu:#fff;--tinta:#1C1626;--abu:#6F6880;--garis:#DFD9D0;--ok:#1E7A4B;--okT:#E2F3E8;--serif:"Fraunces",Georgia,serif;--sans:"Sora",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:var(--sans);background:var(--bg);color:var(--tinta);line-height:1.55;-webkit-user-select:none;user-select:none}
+  input{-webkit-user-select:text;user-select:text}
+  button{font:inherit;cursor:pointer;color:inherit}
+  button:focus-visible,input:focus-visible{outline:3px solid var(--merah);outline-offset:2px}
+  .gerbang{position:fixed;inset:0;z-index:200;background:linear-gradient(135deg,var(--ungu),#2A0F42);color:#fff;display:flex;align-items:center;justify-content:center;padding:24px}
+  .gerbang[hidden]{display:none}
+  .gerbang-kotak{width:100%;max-width:400px;text-align:center}
+  .gerbang-kotak .sekolah{font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+  .gerbang-kotak h2{margin-top:12px;font:700 34px/1.05 var(--serif)}
+  .gerbang-kotak p{margin-top:8px;opacity:.85;font-size:15px}
+  .gerbang-kotak input,.reset-kotak input{width:100%;margin-top:22px;padding:14px 16px;font:700 18px var(--mono);border-radius:12px;border:2px solid rgba(255,255,255,.35);background:#fff;color:var(--tinta);text-align:center;letter-spacing:.08em}
+  .gerbang-kotak input:focus,.reset-kotak input:focus{outline:none;border-color:#FFB3BC}
+  .gerbang-kotak .tombol{width:100%;margin-top:14px;background:var(--merah);color:#fff;padding:15px;font-size:16px}
+  .gerbang-salah{margin-top:12px;font-weight:700;color:#FFC2C6;min-height:22px}
+  .goyang{animation:goyang .35s}
+  @keyframes goyang{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+  body.terkunci-sandi{overflow:hidden}
+  .kop{position:sticky;top:0;z-index:10;background:var(--kartu);border-bottom:1px solid var(--garis)}
+  .kop-in{max-width:760px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .kop-sekolah{font:700 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ungu)}
+  .kop-sekolah small{display:block;font:600 13px var(--sans);letter-spacing:0;text-transform:none;color:var(--tinta);margin-top:2px}
+  .kop-status{display:flex;gap:8px;align-items:center}
+  .pil{display:inline-flex;align-items:center;gap:6px;background:var(--unguT);color:var(--ungu);padding:6px 12px;border-radius:999px;font:700 13px var(--mono)}
+  .pil.bahaya{background:var(--merah);color:#fff}
+  .kanvas{max-width:760px;margin:0 auto;padding:30px 20px 90px}
+  .layar{display:none}.layar.aktif{display:block}
+  h1{font:700 clamp(30px,5vw,42px)/1.05 var(--serif);letter-spacing:-.02em}
+  h2{font:700 24px var(--serif)}
+  .pengantar{color:var(--abu);margin-top:8px;font-size:15.5px;max-width:58ch}
+  .field{margin-top:20px}
+  .field label{display:block;font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--abu);margin-bottom:6px}
+  .field input{width:100%;padding:12px 14px;font:inherit;font-size:16px;border:1.5px solid var(--garis);border-radius:10px;background:#fff;color:var(--tinta)}
+  .field input:focus{border-color:var(--ungu);outline:none;box-shadow:0 0 0 3px var(--unguT)}
+  .baris{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:520px){.baris{grid-template-columns:1fr}}
+  .aturan{margin-top:26px;background:var(--kartu);border:1.5px solid var(--garis);border-radius:14px;padding:18px 20px;border-top:5px solid var(--merah)}
+  .aturan h3{font:700 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--merah);margin-bottom:8px}
+  .aturan ul{padding-left:20px;font-size:14.5px}.aturan li+li{margin-top:4px}.aturan b{color:var(--ungu)}
+  .format{margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .format div{background:var(--kartu);border:1.5px solid var(--garis);border-radius:12px;padding:12px 14px;font-size:13.5px}
+  .format b{display:block;font:700 11px var(--mono);letter-spacing:.1em;color:var(--ungu);margin-bottom:4px}
+  @media(max-width:520px){.format{grid-template-columns:1fr}}
+  .tombol{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:12px;border:0;font-weight:700;font-size:15px;transition:transform .08s}
+  .tombol:active{transform:translateY(1px)}
+  .tombol.utama{background:var(--ungu);color:#fff}.tombol.utama:hover{background:var(--ungu2)}
+  .tombol.merah{background:var(--merah);color:#fff}
+  .tombol.polos{background:#fff;color:var(--ungu);border:1.5px solid var(--garis)}
+  .tombol.polos:disabled{opacity:.35;cursor:not-allowed}
+  .tombol.lebar{width:100%;margin-top:24px;padding:16px;font-size:16px}
+  .tombol.polos.reset{color:var(--merah);border-color:var(--merahT);margin-top:10px}
+  .tombol.polos.reset:hover{background:var(--merahT)}
+  .navsoal{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:22px}
+  .navsoal button{width:32px;height:32px;border-radius:8px;border:1.5px solid var(--garis);background:#fff;font:700 12px var(--mono);color:var(--abu)}
+  .navsoal button.terjawab{background:var(--unguT);border-color:var(--ungu);color:var(--ungu)}
+  .navsoal button.sekarang{background:var(--merah);border-color:var(--merah);color:#fff}
+  .kartu{background:var(--kartu);border:1.5px solid var(--garis);border-radius:16px;padding:22px 24px;border-left:6px solid var(--ungu)}
+  .nomor{font:700 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--merah);margin-bottom:8px}
+  .pertanyaan{font:600 21px/1.45 var(--serif);max-width:60ch}
+  .pertanyaan .hint{color:var(--ungu2)}
+  .petunjuk{margin-top:10px;font-size:13.5px;color:var(--abu)}
+  .petunjuk em{font-style:normal;color:var(--ungu);font-weight:700}
+  .isian input,.fixrow input{width:100%;padding:13px 16px;font:700 17px var(--mono);border:1.5px solid var(--garis);border-radius:12px;background:#fff;color:var(--tinta);margin-top:16px}
+  .isian input:focus,.fixrow input:focus{border-color:var(--ungu);outline:none;box-shadow:0 0 0 3px var(--unguT)}
+  .seg{display:inline-block;border:1.5px solid var(--garis);background:#FBFAFD;border-radius:8px;padding:2px 10px;margin:3px;cursor:pointer;font:600 19px var(--serif);line-height:1.5}
+  .seg small{font:700 10px var(--mono);color:var(--abu);margin-right:6px}
+  .seg:hover{border-color:var(--ungu2)}
+  .seg.sel{border-color:var(--ungu);background:var(--unguT);color:var(--ungu)}
+  .fixrow{margin-top:8px;font-size:14px;color:var(--abu)}
+  .fixrow b{font:700 15px var(--mono);color:var(--ungu);margin-left:6px}
+  .dlg{border:1px dashed var(--garis);border-radius:12px;padding:12px 14px;margin-bottom:6px}
+  .dlg h4{font:700 11px var(--mono);letter-spacing:.12em;color:var(--merah);margin-bottom:6px}
+  .dlg p{display:grid;grid-template-columns:80px 1fr auto;gap:10px;padding:4px 0;font-size:16px;line-height:1.6}
+  .dlg p.kini{background:var(--unguT);border-radius:8px;padding:6px 8px;margin:2px -8px}
+  .dlg .sp{font-weight:700;color:var(--ungu);font-size:14px;padding-top:3px}
+  .dlg mark{background:#FFE08A;padding:0 6px;border-radius:4px}
+  .dlg .hint{color:var(--ungu2);font-weight:600}
+  .navigasi{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+  .kumpul-area{margin-top:40px;padding-top:20px;border-top:2px dashed var(--garis)}
+  .kumpul-info{font-size:14px;color:var(--abu);text-align:center}
+  .kumpul-area .tombol.lebar{margin-top:12px}
+  .skor{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;background:#fff;border:1.5px solid var(--garis);border-radius:16px;padding:24px;margin-top:24px}
+  .skor .angka{font:700 64px/1 var(--mono);color:var(--ungu)}
+  .skor .angka small{font-size:18px;color:var(--abu)}
+  .skor.dikunci .angka{color:var(--merah)}
+  .status{font-weight:700}.status.dikunci{color:var(--merah)}.status.selesai{color:var(--ok)}
+  .meta{color:var(--abu);font-size:14px;margin-top:4px}
+  .kirim{margin-top:16px;padding:12px 16px;border-radius:10px;font-weight:600;font-size:14px}
+  .kirim.proses{background:var(--unguT);color:var(--ungu)}.kirim.ok{background:var(--okT);color:var(--ok)}.kirim.gagal{background:var(--merahT);color:var(--merah)}
+  .rekap{margin-top:28px}.rekap h2{margin-bottom:12px}
+  .rekap-item{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--garis);font-size:15px}
+  .rekap-isi{flex:1;min-width:0}
+  .tanda{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700}
+  .tanda.ok{background:var(--okT);color:var(--ok)}.tanda.salah{background:var(--merahT);color:var(--merah)}.tanda.kosong{background:#EEE;color:var(--abu)}
+  .rekap-item .ket{color:var(--abu);font-size:13px}
+  .jelas{margin-top:10px;background:#FBFAFD;border:1px solid var(--garis);border-left:4px solid var(--ungu2);border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.55}
+  .jelas-kepala{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:4px}
+  .jelas-kepala b{color:var(--ungu);font-size:14px}
+  .jelas-kepala code{font:700 12px var(--mono);background:var(--unguT);color:var(--ungu);padding:2px 8px;border-radius:6px}
+  .jelas p{margin-top:3px}
+  .jelas p span.lbl{display:inline-block;min-width:62px;font:700 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--merah);margin-right:6px}
+  .jelas em{font-style:normal;font-weight:700;color:var(--tinta);font-family:var(--mono);font-size:13px}
+  .jelas .alt{color:var(--abu);font-size:12.5px}
+  .log{list-style:none;font-size:14px}.log li{padding:8px 0;border-top:1px solid var(--garis);display:flex;gap:12px}
+  .log time{flex:0 0 76px;color:var(--abu);font-family:var(--mono)}.log .kosong-log{color:var(--ok);font-weight:600;border:0}
+  .tirai{position:fixed;inset:0;z-index:100;display:none;background:rgba(179,25,43,.96);color:#fff;align-items:center;justify-content:center;padding:24px}
+  .tirai.tampil{display:flex}
+  .tirai-kotak{max-width:480px;width:100%;text-align:center}
+  .tirai .besar{font:700 clamp(56px,14vw,96px)/1 var(--mono)}
+  .tirai .besar small{font-size:22px;opacity:.8}
+  .tirai h2{margin-top:16px;font-size:26px;color:#fff}
+  .tirai p{margin-top:8px;opacity:.9;font-size:16px}
+  .tirai .tombol{margin-top:26px;background:#fff;color:var(--merah)}
+  .tirai.ungu{background:rgba(74,26,107,.96)}
+  .tirai.ungu .tombol{background:#fff;color:var(--ungu);margin-top:0}
+  .tirai.ungu .tombol.polos-putih{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5)}
+  .tirai.ungu .tombol.hapus{background:var(--merah);color:#fff}
+  .reset-salah{margin-top:12px;font-weight:700;color:#FFC2C6;min-height:22px}
+  .kotak-info{margin-top:20px;padding:16px 18px;border-radius:12px;background:var(--unguT);border-left:4px solid var(--ungu)}
+  .kotak-info.merah{background:var(--merahT);border-left-color:var(--merah)}
+  .kotak-info h3{font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ungu);margin-bottom:8px}
+  .kotak-info.merah h3{color:var(--merah)}
+  .kotak-info p{font-size:15px}
+  .kotak-info dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;font-size:15px}
+  .kotak-info dt{font-weight:600;color:var(--abu)}.kotak-info dd{font-family:var(--mono);font-weight:700}
+  .banner{margin-bottom:20px;padding:12px 16px;border-radius:10px;font-weight:600;font-size:14px;background:var(--okT);color:var(--ok)}
+  .banner.merah{background:var(--merahT);color:var(--merah)}
+  .cara-matikan{text-align:left;margin-top:18px;font-size:15px;line-height:1.6}
+  .tirai .pesan-gagal{margin-top:14px;font-weight:700}
+  .dialog-aksi{display:flex;gap:12px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+  /* === label tense (remedi) di ujung kanan soal === */
+  .pertanyaan.q-baris{max-width:none;display:flex;align-items:flex-start;gap:14px}
+  .q-teks{flex:1;min-width:0;max-width:60ch}
+  .tag-tense{display:inline-block;flex:0 0 auto;margin-left:auto;margin-top:6px;white-space:nowrap;font:700 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--merahT);color:var(--merah);padding:4px 10px;border-radius:999px;line-height:1.4}
+  .dlg p .tag-tense{margin-top:2px;align-self:start}
+  .tag-tense.kecil{font-size:10px;padding:2px 8px;margin:0 0 0 8px;vertical-align:middle}
+  @media(max-width:520px){
+    .pertanyaan.q-baris{flex-wrap:wrap}
+    .pertanyaan.q-baris .q-teks{flex-basis:100%}
+    .dlg p .tag-tense{grid-column:2;justify-self:end}
+  }
+
+  /* === tombol tema + counter percobaan === */
+  .kop-status{margin-left:auto}
+  .tema{flex:0 0 36px;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--garis);background:var(--kartu);color:var(--ungu);font-size:16px;line-height:1}
+  .hitung{margin-top:16px;font-size:14px;color:var(--abu);text-align:center}
+  .hitung b{font-family:var(--mono);color:var(--ungu)}
+
+  /* === tema gelap === */
+  html[data-tema="gelap"]{color-scheme:dark;--ungu:#C9A4EC;--ungu2:#B48AE0;--unguT:#33214A;--merah:#E5484D;--merahT:#431A20;--bg:#15101C;--kartu:#201829;--tinta:#EEE8F5;--abu:#A79DB8;--garis:#3A2F49;--ok:#5FCB90;--okT:#16352A}
+  :where(html[data-tema="gelap"]) .gerbang{background:linear-gradient(135deg,#4A1A6B,#2A0F42)}
+  :where(html[data-tema="gelap"]) .gerbang-kotak input,:where(html[data-tema="gelap"]) .reset-kotak input{color:#1C1626}
+  :where(html[data-tema="gelap"]) .tombol.utama{background:#6B3A91}
+  :where(html[data-tema="gelap"]) .tombol.utama:hover{background:#7D49A8}
+  :where(html[data-tema="gelap"]) .tirai.ungu .tombol{color:#4A1A6B}
+  :where(html[data-tema="gelap"]) .tombol.polos,:where(html[data-tema="gelap"]) .navsoal button,:where(html[data-tema="gelap"]) .skor,:where(html[data-tema="gelap"]) .field input{background:var(--kartu)}
+  :where(html[data-tema="gelap"]) .isian input,:where(html[data-tema="gelap"]) .fixrow input,:where(html[data-tema="gelap"]) .seg,:where(html[data-tema="gelap"]) .jelas{background:var(--bg)}
+  :where(html[data-tema="gelap"]) .tanda.kosong{background:var(--garis)}
+  :where(html[data-tema="gelap"]) .dlg mark{color:#1C1626}
+</style>
+</head>
+<body class="notranslate terkunci-sandi" translate="no">
+
+<div class="gerbang" id="gerbang" role="dialog" aria-modal="true" aria-labelledby="gerbangJudul">
+  <form class="gerbang-kotak" id="gerbangForm" autocomplete="off">
+    <div class="sekolah">SMK Katolik St. Mikael Surakarta</div>
+    <h2 id="gerbangJudul">Enter the password</h2>
+    <p>Your teacher will give you the password.</p>
+    <input type="password" id="gerbangSandi" placeholder="Password" aria-label="Password" autocomplete="off" spellcheck="false">
+    <div class="gerbang-salah" id="gerbangSalah" aria-live="polite"></div>
+    <button type="submit" class="tombol">Open</button>
+  </form>
+</div>
+
+<header class="kop">
+  <div class="kop-in">
+    <div class="kop-sekolah">SMK Katolik St. Mikael Surakarta<small id="kopJudul">Remedial exam</small></div>
+    <div class="kop-status" id="kopStatus" hidden>
+      <span class="pil" id="pilWaktu"><span id="waktu">00:00</span></span>
+      <span class="pil" id="pilPelanggaran">⚠ <span id="pelanggaranTeks">0/3</span></span>
+    </div>
+    <button type="button" class="tema" id="btnTema"></button>
+  </div>
+</header>
+
+<main class="kanvas">
+  <section class="layar aktif" id="layarMulai">
+    <h1 id="judulKuis">Remedial Exam</h1>
+    <p class="pengantar" id="deskripsiKuis"></p>
+    <div class="format">
+      <div><b>SECTION A · 1–10</b>Fill in the correct tense of the verb in brackets.</div>
+      <div><b>SECTION B · 11–15</b>Tap the underlined part with the verb error, then type its correct form.</div>
+      <div><b>SECTION C · 16–20</b>Fill in the blank inside a short dialogue.</div>
+    </div>
+    <div class="baris">
+      <div class="field"><label for="nama">Full name</label><input id="nama" type="text" autocomplete="off" placeholder="As written on the attendance list"></div>
+      <div class="field"><label for="kelas">Class</label><input id="kelas" type="text" autocomplete="off" placeholder="e.g. X TP 1"></div>
+    </div>
+    <div class="aturan">
+      <h3>Rules</h3>
+      <ul>
+        <li>The exam runs in fullscreen. Do not leave fullscreen mode.</li>
+        <li>Do not switch tabs, open other apps, or minimise the window.</li>
+        <li>Every time you leave this page counts as <b>one violation</b>. After <b><span class="maksPelanggaran">3</span></b>, the exam locks.</li>
+        <li>Your question set is <b>fixed on this device</b>. Reloading does not change it. After a teacher reset, you get <b>a set you have not done yet</b>.</li>
+        <li>Questions: <b><span id="infoSoal"></span></b>. Type only the words for the blank; capital letters do not matter; contractions are accepted.</li>
+        <li>This is a remedial exam: <b>the tense of each question is shown on the right</b>.</li>
+        <li>Time limit: <b><span id="durasiTeks"></span> minutes</b>. Submitted automatically when time runs out.</li>
+        <li>The <b>correct answers and explanations</b> open after you submit <b>only if you answered every question</b>. Leave one blank and they stay locked.</li>
+      </ul>
+    </div>
+    <div class="banner" id="bannerReset" hidden>Previous attempt cleared by the teacher. A new attempt with a different set can be started.</div>
+    <div class="banner merah" id="bannerResetGagal" hidden>Wrong reset key. The saved attempt was not cleared.</div>
+    <p class="hitung">Attempts taken on this device: <b class="hitungPercobaan">0</b></p>
+    <button class="tombol utama lebar" id="btnMulai">Start in fullscreen</button>
+  </section>
+
+  <section class="layar" id="layarLanjut">
+    <h1>Resume your exam</h1>
+    <p class="pengantar">An unfinished attempt was found on this device. Your answers were saved. You cannot start a new attempt.</p>
+    <div class="kotak-info"><h3>Saved attempt</h3><dl><dt>Name</dt><dd id="lanjutNama"></dd><dt>Class</dt><dd id="lanjutKelas"></dd><dt>Answered</dt><dd id="lanjutJawab"></dd><dt>Time left</dt><dd id="lanjutWaktu"></dd><dt>Violations</dt><dd id="lanjutPelanggaran"></dd><dt>Attempt</dt><dd class="hitungPercobaan">0</dd></dl></div>
+    <div class="kotak-info merah"><h3>Important</h3><p id="lanjutCatatan"></p></div>
+    <button class="tombol utama lebar" id="btnLanjut">Resume in fullscreen</button>
+  </section>
+
+  <section class="layar" id="layarTerkunci">
+    <h1>Already finished</h1>
+    <p class="pengantar">You have submitted this exam on this device. Only your teacher can unlock a new attempt.</p>
+    <div class="skor" id="kunciSkorKotak"><div class="angka"><span id="kunciSkor">0</span><small>/100</small></div><div><div class="status" id="kunciStatus"></div><div class="meta" id="kunciMeta"></div><div class="meta" id="kunciPelanggaran"></div><div class="meta">Attempt <span class="hitungPercobaan">0</span> on this device</div></div></div>
+    <button class="tombol polos lebar" id="btnSalinKunci">Copy summary for the teacher</button>
+    <button class="tombol polos lebar reset" id="btnResetKunci">Reset attempt (teacher only)</button>
+  </section>
+
+  <section class="layar" id="layarSoal">
+    <div class="navsoal" id="navsoal"></div>
+    <div class="kartu">
+      <div class="nomor" id="nomor"></div>
+      <div id="isiSoal"></div>
+    </div>
+    <div class="navigasi"><button class="tombol polos" id="btnSebelum">Previous</button><button class="tombol utama" id="btnBerikut">Next</button></div>
+    <div class="kumpul-area"><p class="kumpul-info" id="kumpulInfo"></p><button class="tombol merah lebar" id="btnKumpul">Submit all answers</button></div>
+  </section>
+
+  <section class="layar" id="layarHasil">
+    <h1>Results</h1>
+    <div class="kirim" id="statusKirim" hidden></div>
+    <div class="skor" id="skorKotak"><div class="angka"><span id="skorAngka">0</span><small>/100</small></div><div><div class="status" id="statusHasil"></div><div class="meta" id="metaHasil"></div><div class="meta" id="metaPelanggaran"></div><div class="meta">Attempt <span class="hitungPercobaan">0</span> on this device</div></div></div>
+    <div class="rekap" id="rekapWrap"><h2>Answer review &amp; explanations</h2><div class="banner merah" id="kunciInfo" hidden></div><div id="rekapJawaban"></div></div>
+    <div class="rekap"><h2>Violation log</h2><ul class="log" id="logPelanggaran"></ul></div>
+    <button class="tombol polos lebar" id="btnSalin">Copy summary for the teacher</button>
+    <button class="tombol polos lebar reset" id="btnResetHasil">Reset attempt (teacher only)</button>
+  </section>
+</main>
+
+<div class="tirai ungu" id="dialogKumpul" role="dialog" aria-modal="true"><div class="tirai-kotak"><h2>Submit your answers now?</h2><p id="dialogIsi"></p><div class="dialog-aksi"><button class="tombol polos-putih" id="btnBatalKumpul">Check again</button><button class="tombol" id="btnYakinKumpul">Yes, submit</button></div></div></div>
+<div class="tirai ungu" id="dialogReset" role="dialog" aria-modal="true" aria-labelledby="resetJudul"><form class="tirai-kotak reset-kotak" id="formReset" autocomplete="off"><h2 id="resetJudul">Reset this attempt?</h2><p>Teacher only. The answers and score saved on this device will be deleted, and a new attempt with a different set can be started.</p><input type="password" id="sandiReset" placeholder="Reset password" aria-label="Reset password" autocomplete="off" spellcheck="false"><div class="reset-salah" id="resetSalah" aria-live="polite"></div><div class="dialog-aksi"><button type="button" class="tombol polos-putih" id="btnBatalReset">Cancel</button><button type="submit" class="tombol hapus">Reset attempt</button></div></form></div>
+<div class="tirai" id="tirai" role="alertdialog" aria-modal="true"><div class="tirai-kotak"><div class="besar"><span id="tiraiHitung">1</span><small> / <span class="maksPelanggaran">3</span></small></div><h2>You left the exam page</h2><p id="tiraiAlasan"></p><p id="tiraiSisa"></p><button class="tombol" id="btnKembali">Back to the exam</button></div></div>
+<div class="tirai" id="tiraiTerjemahan" role="alertdialog" aria-modal="true"><div class="tirai-kotak"><div class="besar">EN</div><h2>Translation detected</h2><p>This exam must stay in English. Turn the translation off, then press the button.</p><ol class="cara-matikan"><li>Chrome: translate icon in the address bar → <b>Show original</b>.</li><li>Or right-click the page → <b>Translate to English</b> → turn it off.</li><li>Disable any translate extension, then press the button.</li></ol><p class="pesan-gagal" id="terjemahMasihAktif" hidden>Translation is still active. Turn it off first.</p><button class="tombol" id="btnTerjemahanSelesai">I have turned it off</button></div></div>
+
+<script>
+/* =========================================================
+   BANK SOAL REMEDI — 6 paket × 20 soal
+   Urutan tense tiap paket (nomor asli):
+     1 SPr(-) 2 SPa 3 PrC 4 PaC 5 PaP 6 PrP 7 FC 8 FP 9 SF 10 PrP(since/for)
+     11 SPr 12 SPa 13 PrC 14 PrP 15 PaP            (koreksi: 4 bagian [ ], satu salah)
+     16 PrC 17 PrP 18 SPa 19 PaC 20 FC             (dialog: tiap baris maksimal satu ____)
+   Format:
+     isian   : ["kalimat ____ (verb)", ["jawaban","variasi"]]
+     koreksi : ["[bag A] [bag B] [bag C] [bag D] sisa kalimat", "huruf salah", ["bentuk benar","variasi"]]
+     dialog  : { judul, baris:[ ["Pembicara","teks ____ (verb)", ["jawaban"]] , ["Pembicara","teks tanpa blank"] ] }
+   LABEL TENSE (kanan soal) & PENJELASAN dibuat otomatis dari array INFO_NOMOR.
+   Kalau urutan tense diubah, ubah juga array INFO_NOMOR.
+   ========================================================= */
+const PAKET=[
+{nama:"Set A",
+ isian:[
+  ["Rina ____ (not / like) spicy food.",["does not like","doesn't like"]],
+  ["Two days ago, the technician ____ (replace) the old sensor.",["replaced"]],
+  ["Look! The students ____ (run) to the canteen.",["are running"]],
+  ["When the power failed, the operators ____ (still / calibrate) the gauges.",["were still calibrating"]],
+  ["By the time the inspector arrived, we ____ (already / clean) the machines.",["had already cleaned"]],
+  ["She ____ (just / leave) the office.",["has just left"]],
+  ["At 8 p.m. tomorrow, I ____ (still / study) for the test, so don't call me.",["will still be studying","'ll still be studying"]],
+  ["By the end of this year, this factory ____ (produce) one million parts.",["will have produced"]],
+  ["Don't worry, I ____ (carry) those tools for you.",["will carry","'ll carry","am going to carry","'m going to carry"]],
+  ["She ____ (know) her best friend since 2019.",["has known"]]],
+ koreksi:[
+  ["[My father work] [at the factory] [near the station] [with my uncle] every day.","A",["My father works","works"]],
+  ["[My cousin] [and I] [have seen] [that film] yesterday.","C",["saw"]],
+  ["[Look!] [The baby] [in the pram] [cries].","D",["is crying"]],
+  ["[Rudi] [has] [never] [rode a motorcycle].","D",["ridden a motorcycle","ridden"]],
+  ["By the time I woke up, [my mother] [had] [already] [go to the market].","D",["gone to the market","gone"]]],
+ dialog:[
+  {judul:"Dialogue 1 · Practical exam day",baris:[["Bu Ana","Why are you still here? The bell rang ten minutes ago."],["Rudi","Sorry, Bu. I ____ (wait) for Andi. He is still in the lab.",["am waiting","'m waiting"]],["Bu Ana","____ (he / finish) his practical test yet?",["Has he finished"]],["Rudi","Yes, he ____ (finish) it at 11, but Pak Budi asked him to clean the lathe.",["finished"]],["Bu Ana","I see. By 1 o'clock he will have cleaned it, I'm sure. Wait for him in the canteen."]]},
+  {judul:"Dialogue 2 · A phone call",baris:[["Andi","Hi, Rudi. I knocked on your door at 7 this morning, but nobody opened it. ____ (you / still / sleep)?",["Were you still sleeping"]],["Rudi","Yes, sorry. By the time you came, I had already switched off my phone."],["Andi","OK. I'll come again at 4 this afternoon. Will you be at home?"],["Rudi","Yes, but I ____ (still / wash) my motorcycle at 4. Just come in through the gate.",["will still be washing"]]]}]},
+
+{nama:"Set B",
+ isian:[
+  ["Pak Budi ____ (not / drink) coffee in the morning.",["does not drink","doesn't drink"]],
+  ["Last night my brother ____ (fix) the broken fan.",["fixed"]],
+  ["Listen! Somebody ____ (play) the guitar in the music room.",["is playing"]],
+  ["When the alarm rang, the operator ____ (still / test) the engine.",["was still testing"]],
+  ["By the time the guests arrived, my aunt ____ (already / cook) all the food.",["had already cooked"]],
+  ["The parcel ____ (just / arrive) at the office.",["has just arrived"]],
+  ["At 2 p.m. tomorrow, we ____ (still / assemble) the frames, so please come later.",["will still be assembling"]],
+  ["By 5 p.m., the welders ____ (finish) the gate.",["will have finished"]],
+  ["I promise I ____ (return) your book tomorrow.",["will return","'ll return","am going to return","'m going to return"]],
+  ["My uncle ____ (have) that old motorcycle since 2010.",["has had"]]],
+ koreksi:[
+  ["[The canteen open] [at seven] [in] [the morning] every day.","A",["The canteen opens","opens"]],
+  ["[Pak Joko] [has bought] [a new lathe] [for the workshop] last month.","B",["bought"]],
+  ["Listen! [The engine] [in the next room] [makes] [a strange noise].","C",["is making"]],
+  ["[Andi] [has] [just] [wrote the report].","D",["written the report","written"]],
+  ["By the time the shop opened, [a long queue] [had] [already] [form].","D",["formed"]]],
+ dialog:[
+  {judul:"Dialogue 1 · At the bus stop",baris:[["Rina","Why are you running?"],["Andi","The bus ____ (come)! Look, it's at the corner.",["is coming"]],["Rina","Relax. ____ (you / buy) your ticket yet?",["Have you bought"]],["Andi","Yes, I ____ (buy) it this morning at the office.",["bought"]],["Rina","Good. By 7, we will have reached school, so we won't be late."]]},
+  {judul:"Dialogue 2 · Monday morning",baris:[["Sinta","I saw your light on at 11 last night. ____ (you / still / study)?",["Were you still studying"]],["Rudi","Yes. By the time you passed, I had already read half the book."],["Sinta","Wow. Will you be free at 4 this afternoon?"],["Rudi","No, I ____ (still / read) at 4. Come at 6.",["will still be reading"]]]}]},
+
+{nama:"Set C",
+ isian:[
+  ["Our teacher ____ (not / give) homework on Fridays.",["does not give","doesn't give"]],
+  ["Yesterday the welders ____ (finish) the new gate.",["finished"]],
+  ["Look! The technician ____ (climb) the ladder.",["is climbing"]],
+  ["When the guard came, the boys ____ (still / play) cards.",["were still playing"]],
+  ["By the time the bus came, Rina ____ (already / leave) the station.",["had already left"]],
+  ["I ____ (never / see) a real volcano.",["have never seen","'ve never seen"]],
+  ["At 7 p.m. tonight, my family ____ (still / have) dinner, so call me at 8.",["will still be having"]],
+  ["By next Monday, the mechanic ____ (repair) all three trucks.",["will have repaired"]],
+  ["I promise I ____ (not / be) late again.",["will not be","won't be","am not going to be","'m not going to be"]],
+  ["Pak Joko ____ (know) the principal for twenty years.",["has known"]]],
+ koreksi:[
+  ["[My cousin work] [as] [a nurse] [in Solo] every day.","A",["My cousin works","works"]],
+  ["[The students] [have visited] [the museum] [in Semarang] last week.","B",["visited"]],
+  ["Look! [The students] [in the yard] [play] [football].","C",["are playing"]],
+  ["[She has wrote] [three] [letters] [to her friends] today.","A",["She has written","has written"]],
+  ["[Andi] [had] [never] [drove a car] before that day.","D",["driven a car","driven"]]],
+ dialog:[
+  {judul:"Dialogue 1 · Before the practical test",baris:[["Bu Ana","Where is Rudi? The test starts in five minutes."],["Andi","He ____ (change) into his overalls in the locker room.",["is changing"]],["Bu Ana","____ (he / bring) his safety goggles yet?",["Has he brought"]],["Andi","Yes, he ____ (put) them in his bag an hour ago.",["put"]],["Bu Ana","Good. By 10, everyone will have finished the first task, I hope."]]},
+  {judul:"Dialogue 2 · The phone call",baris:[["Rudi","Hi, Andi. I sent you a message at 10 last night. ____ (you / still / drive) home?",["Were you still driving"]],["Andi","Yes, sorry. By the time I got home, my phone had already died."],["Rudi","OK. Will you be at the workshop at 5 tomorrow?"],["Andi","Yes, but I ____ (still / fix) the compressor at 5. Just come in.",["will still be fixing"]]]}]},
+
+{nama:"Set D",
+ isian:[
+  ["Bu Maria ____ (not / live) far from the school.",["does not live","doesn't live"]],
+  ["The students ____ (clean) the workshop yesterday afternoon.",["cleaned"]],
+  ["Look! Pak Joko ____ (wave) at us from the gate.",["is waving"]],
+  ["When the teacher came in, the students ____ (still / talk).",["were still talking"]],
+  ["By the time the doctor came, the patient ____ (already / wake) up.",["had already woken"]],
+  ["Rina ____ (just / finish) her welding test.",["has just finished"]],
+  ["At 11 a.m. tomorrow, the students ____ (still / take) the written exam.",["will still be taking"]],
+  ["By the end of the semester, we ____ (read) five English books.",["will have read"]],
+  ["It's cold in here. I ____ (close) the window.",["will close","'ll close","am going to close","'m going to close"]],
+  ["My grandparents ____ (own) this shop since 1998.",["have owned"]]],
+ koreksi:[
+  ["[My uncle] [work] [at the factory] [near our school] every day.","B",["works"]],
+  ["[My family] [has moved] [to] [a new house] last year.","B",["moved"]],
+  ["[Listen!] [Somebody] [in the corridor] [knocks] on the door.","D",["is knocking"]],
+  ["[They] [have] [already] [ate lunch].","D",["eaten lunch","eaten"]],
+  ["By the time we arrived, [the shop] [had] [already] [close].","D",["closed"]]],
+ dialog:[
+  {judul:"Dialogue 1 · At the workshop gate",baris:[["Guard","Why are you late, Andi?"],["Andi","Sorry, sir. My motorcycle broke down. My brother ____ (fix) it right now.",["is fixing"]],["Guard","____ (you / report) to Pak Budi yet?",["Have you reported"]],["Andi","Yes, I ____ (call) him ten minutes ago.",["called"]],["Guard","Good. By 8, the gate will have closed, so hurry up."]]},
+  {judul:"Dialogue 2 · Text message",baris:[["Rina","I rang the doorbell at 6 this morning. ____ (you / still / sleep)?",["Were you still sleeping"]],["Sinta","Yes, sorry. By the time you came, my alarm had already rung twice, but I didn't hear it."],["Rina","OK. Are you free at 5 this afternoon?"],["Sinta","Not really. I ____ (still / help) my mother at the shop at 5.",["will still be helping"]]]}]},
+
+{nama:"Set E",
+ isian:[
+  ["My parents ____ (not / work) on Sundays.",["do not work","don't work"]],
+  ["A week ago, the school ____ (hold) a flag ceremony.",["held"]],
+  ["Be quiet! The baby ____ (sleep).",["is sleeping"]],
+  ["When the manager came in, the workers ____ (still / have) their break.",["were still having"]],
+  ["By the time I got to the station, the train ____ (already / leave).",["had already left"]],
+  ["The technician ____ (not / check) the compressor yet.",["has not checked","hasn't checked"]],
+  ["At 9 a.m. tomorrow, Pak Budi ____ (still / teach) class X, so wait outside.",["will still be teaching"]],
+  ["By 2030, my brother ____ (open) his own workshop.",["will have opened"]],
+  ["Don't worry, I ____ (lend) you my calculator.",["will lend","'ll lend","am going to lend","'m going to lend"]],
+  ["Rina ____ (have) that phone for three years.",["has had"]]],
+ koreksi:[
+  ["[Water boil] [at] [100 degrees] [Celsius].","A",["Water boils","boils"]],
+  ["[Pak Budi] [has repaired] [my motorcycle] [at his house] two days ago.","B",["repaired"]],
+  ["Look! [The cat] [on the roof] [chases] [a bird].","C",["is chasing"]],
+  ["[Rina] [has] [never] [drank coconut water].","D",["drunk coconut water","drunk"]],
+  ["[She] [had] [already] [went home] before I called.","D",["gone home","gone"]]],
+ dialog:[
+  {judul:"Dialogue 1 · Project day",baris:[["Bu Ana","Why is everyone outside the lab?"],["Rudi","The technician ____ (repair) the compressor right now, Bu.",["is repairing"]],["Bu Ana","____ (he / find) the problem yet?",["Has he found"]],["Rudi","Yes, he ____ (find) a broken valve an hour ago.",["found"]],["Bu Ana","Good. By 2, he will have replaced it, I'm sure. Go back in at 2."]]},
+  {judul:"Dialogue 2 · A voice note",baris:[["Sinta","I knocked on your door at 10 last night. ____ (you / still / draw)?",["Were you still drawing"]],["Dina","Yes, sorry. By the time you knocked, I had already put on my headphones."],["Sinta","OK. Will you be at the library at 3 tomorrow?"],["Dina","Yes, but I ____ (still / draw) at 3. Sit next to me.",["will still be drawing"]]]}]},
+
+{nama:"Set F",
+ isian:[
+  ["Our neighbours ____ (not / own) a car.",["do not own","don't own"]],
+  ["Yesterday morning, the electrician ____ (install) a new lamp in the lab.",["installed"]],
+  ["Look! The crane ____ (lift) a huge steel beam.",["is lifting"]],
+  ["When the lights went out, I ____ (still / weld) the frame.",["was still welding"]],
+  ["By the time the teacher returned, the students ____ (already / tidy) the classroom.",["had already tidied"]],
+  ["I ____ (never / eat) durian in my life.",["have never eaten","'ve never eaten"]],
+  ["At noon tomorrow, the painters ____ (still / paint) the fence, so don't touch it.",["will still be painting"]],
+  ["By next month, our class ____ (complete) the bench-work project.",["will have completed"]],
+  ["Wait here. I ____ (get) the first-aid kit.",["will get","'ll get","am going to get","'m going to get"]],
+  ["My father ____ (be) a welder for fifteen years.",["has been"]]],
+ koreksi:[
+  ["[This machine] [need] [new oil] [and a filter] every month.","B",["needs"]],
+  ["[The principal] [has given] [a speech] [in the hall] last Monday.","B",["gave"]],
+  ["Look! [The smoke] [from the engine] [gets] [thicker].","C",["is getting"]],
+  ["[My brother] [has] [just] [broke the window].","D",["broken the window","broken"]],
+  ["When we reached the hall, [the ceremony] [had] [already] [began].","D",["begun"]]],
+ dialog:[
+  {judul:"Dialogue 1 · In the computer lab",baris:[["Pak Budi","Why isn't the projector on?"],["Sinta","Rudi ____ (connect) the cable right now, Pak.",["is connecting"]],["Pak Budi","____ (you / open) the windows yet?",["Have you opened"]],["Sinta","Yes, I ____ (open) them five minutes ago.",["opened"]],["Pak Budi","Good. By 9, we will have started the presentation, I hope."]]},
+  {judul:"Dialogue 2 · A chat message",baris:[["Dina","I waved at you from the bus at 5 yesterday, but you didn't see me. ____ (you / still / wait) for your father?",["Were you still waiting"]],["Rina","Yes. By the time he came, the rain had already started."],["Dina","Poor you. Will you be at the library at 2 tomorrow?"],["Rina","Yes, but I ____ (still / finish) my drawing at 2. Sit with me.",["will still be finishing"]]]}]}
+];
+
+/* bangun array soal 20 item per paket dari definisi di atas */
+const BANK_SOAL=PAKET.map(p=>{
+  const soal=[];
+  p.isian.forEach(x=>soal.push({t:"isian",q:x[0],j:x[1]}));
+  p.koreksi.forEach(x=>soal.push({t:"koreksi",q:x[0],w:x[1],j:x[2]}));
+  p.dialog.forEach((d,di)=>d.baris.forEach((b,bi)=>{ if(b[2]) soal.push({t:"dialog",q:b[1],j:b[2],di,bi}); }));
+  return {nama:p.nama,dialog:p.dialog,soal};
+});
+
+/* =========================================================
+   KONFIGURASI — ubah bagian ini saja
+   ========================================================= */
+const KONFIG={
+  judul:"Remedial Exam — Tenses (Simple, Continuous, Perfect)",
+  deskripsi:"20 items in three sections: 10 fill in the blank, 5 error correction, 5 dialogue. The tense of each question is shown on the right. Each student gets one of six sets at random; after a reset, a set that has not been done yet.",
+  durasiMenit:60,
+  maksPelanggaran:3,
+  acakPaket:true,          // true = paket acak, dan setelah reset selalu paket yang belum pernah dikerjakan
+  acakSoal:false,          // false = urut 1–20 (dialog tetap berurutan); true = diacak
+  tampilkanRincian:true,
+  tampilkanKunci:true,     // kunci ditampilkan setelah submit — HANYA jika semua soal dijawab
+  tampilkanPenjelasan:true,// penjelasan tense setelah submit — HANYA jika semua soal dijawab
+  tampilkanTense:true,     // label tense di ujung kanan tiap soal (remedi)
+  sheetUrl:"https://script.google.com/macros/s/AKfycbzyFE9wr_jkr1rEKPCjDYRZmPBa6iloXpXUyU5pvZtjeasZ-DsE7uPCVmVd4gNGHos/exec",
+  /* sandi masuk: kode = kode huruf + 7. Sandi saat ini: remediuas */
+  sandiKode:[121,108,116,108,107,112,124,104,122],
+  /* sandi tombol reset (guru): kode = kode huruf + 7. Sandi saat ini: remediuas123 */
+  sandiResetKode:[121,108,116,108,107,112,124,104,122,56,57,58],
+  idUjian:"remedi-uas-tenses",
+  kunciReset:"",
+  simpanProgres:true,
+  refreshJadiPelanggaran:true,
+  waktuTerusBerjalan:true,
+  blokirTerjemahan:true,
+  paket:BANK_SOAL
+};
+
+/* =========================================================
+   STATE & HELPERS
+   ========================================================= */
+const S={mulai:false,selesai:false,sandiOk:false,direset:false,soal:[],jawaban:[],indeks:0,pelanggaran:[],sisaDetik:KONFIG.durasiMenit*60,timer:null,terakhirPelanggaran:0,overlayTerbuka:false,rencana:null,mulaiEpoch:0,tenggat:0,logTerjemah:[],terjemahTerbuka:false,tundaSimpan:null};
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,"0");
+const fmtWaktu=d=>`${pad(Math.floor(d/60))}:${pad(d%60)}`;
+const jamSekarang=()=>new Date().toLocaleTimeString("id-ID",{hour12:false});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const hint=s=>esc(s).replace(/\(([^)]+)\)/g,'<span class="hint">($1)</span>');
+const polos=s=>s.replace(/\[([^\]]+)\]/g,"$1");
+
+$("judulKuis").textContent=KONFIG.judul; $("kopJudul").textContent=KONFIG.judul; $("deskripsiKuis").textContent=KONFIG.deskripsi;
+$("durasiTeks").textContent=KONFIG.durasiMenit;
+document.querySelectorAll(".maksPelanggaran").forEach(el=>el.textContent=KONFIG.maksPelanggaran);
+$("pelanggaranTeks").textContent=`0/${KONFIG.maksPelanggaran}`; $("waktu").textContent=fmtWaktu(S.sisaDetik);
+const acak=a=>{for(let i=a.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[a[i],a[k]]=[a[k],a[i]];}return a;};
+
+const KONTRAKSI={"haven't":"have not","hasn't":"has not","hadn't":"had not","didn't":"did not","doesn't":"does not","don't":"do not","won't":"will not","isn't":"is not","aren't":"are not","wasn't":"was not","weren't":"were not","i'm":"i am","i'll":"i will","i've":"i have","we'll":"we will","i'd":"i had","he'd":"he had","she'd":"she had","they'd":"they had","you'd":"you had","we'd":"we had"};
+const norm=s=>String(s??"").toLowerCase().replace(/[\u2019\u2018`\u00b4]/g,"'").replace(/[.!?,]+$/,"").replace(/\s+/g," ").trim().split(" ").map(w=>KONTRAKSI[w]||w).join(" ");
+const terjawab=i=>{const j=S.jawaban[i]; if(j==null) return false; if(S.soal[i].t==="koreksi") return !!(j.l&&String(j.v||"").trim()); return String(j).trim()!=="";};
+const benarkah=i=>{const s=S.soal[i],j=S.jawaban[i]; if(!terjawab(i)) return false; if(s.t==="koreksi") return j.l===s.w&&s.j.some(k=>norm(k)===norm(j.v)); return s.j.some(k=>norm(k)===norm(j));};
+const teksJawab=i=>{const s=S.soal[i],j=S.jawaban[i]; if(!terjawab(i)) return "-"; return s.t==="koreksi"?`${j.l} → ${String(j.v).trim()}`:String(j).trim();};
+const teksKunci=s=>s.t==="koreksi"?`${s.w} → ${s.j[0]}`:s.j[0];
+const labelTipe=s=>s.t==="isian"?"Fill in the blank":s.t==="koreksi"?"Find & correct the error":"Dialogue";
+
+/* =========================================================
+   PENJELASAN + LABEL TENSE — dibuat otomatis per nomor asli (1–20)
+   ========================================================= */
+const TENSE={
+  SPr:{nama:"Simple Present",rumus:"V1 / V1 + s/es",guna:"habits, routines and general facts"},
+  SPa:{nama:"Simple Past",rumus:"V2",guna:"actions that finished at a definite time in the past"},
+  SF:{nama:"Simple Future",rumus:"will + V1 / be going to + V1",guna:"promises, offers, decisions and predictions about the future"},
+  PrC:{nama:"Present Continuous",rumus:"am / is / are + V-ing",guna:"actions happening right now, at the moment of speaking"},
+  PaC:{nama:"Past Continuous",rumus:"was / were + V-ing",guna:"actions in progress at a certain moment in the past"},
+  FC:{nama:"Future Continuous",rumus:"will be + V-ing",guna:"actions that will be in progress at a certain moment in the future"},
+  PrP:{nama:"Present Perfect",rumus:"has / have + V3",guna:"past actions connected to now: experience, a recent result, or a state that continues (since / for)"},
+  PaP:{nama:"Past Perfect",rumus:"had + V3",guna:"the earlier of two past actions (the 'past before the past')"},
+  FP:{nama:"Future Perfect",rumus:"will have + V3",guna:"actions that will be finished before a certain point in the future"}
+};
+const INFO_NOMOR=[
+  /* SECTION A · 1–10 */
+  ["SPr","Negative: do not / does not + V1. After does not, the verb loses its -s (doesn't eats ✗)."],
+  ["SPa","A finished time in the past (ago, last …, yesterday) → V2. Regular verbs take -ed; irregular verbs have their own V2 form (hold → held, ride → rode)."],
+  ["PrC","Look! / Listen! / Be quiet! tell you the action is happening right now."],
+  ["PaC","A shorter past action (when …) happened in the middle of it. 'still' goes after was/were: was/were still + V-ing."],
+  ["PaP","Two past actions: the one that happened first takes had + V3. 'already' goes between had and V3."],
+  ["PrP","No finished time is mentioned. just / already / never go between has/have and V3; 'yet' goes at the end of negatives and questions."],
+  ["FC","A specific future time + 'still' = the action will be in the middle of happening then: will still be + V-ing."],
+  ["FP","'By + a future time' means finished before that point: will have + V3."],
+  ["SF","A promise, offer, prediction or a decision made at the moment of speaking → will + V1. Negative: will not (won't) + V1."],
+  ["PrP","since + starting point / for + length of time → it started in the past and is still true now: has/have + V3."],
+  /* SECTION B · 11–15 */
+  ["SPr","A singular subject (he, she, it, my father, the canteen, water) needs V1 + s/es. I / you / we / they use V1 only."],
+  ["SPa","A finished past time (last night, last month, two days ago) can't go with Present Perfect. Use V2."],
+  ["PrC","Look! / Listen! / Be quiet! show it is happening now, so Simple Present is wrong here."],
+  ["PrP","After has/have you need V3 (past participle), not V2: written, ridden, eaten, drunk, broken."],
+  ["PaP","After had you need V3, not V1 or V2: had already gone, had already closed."],
+  /* SECTION C · 16–20 */
+  ["PrC","The speaker describes what is happening at this moment → am / is / are + V-ing."],
+  ["PrP","Question with 'yet' → Have / Has + subject + V3 … yet?"],
+  ["SPa","The answer gives a finished past time (an hour ago, this morning, at 11) → V2."],
+  ["PaC","Question about an action in progress at a past moment → Was / Were + subject + still + V-ing?"],
+  ["FC","A future time is mentioned; at that moment the action will be in progress → will still be + V-ing."]
+];
+const namaTense=s=>{ const inf=INFO_NOMOR[s.asli]; return inf&&TENSE[inf[0]]?TENSE[inf[0]].nama:""; };
+const tagTense=(s,kecil)=>{ if(!KONFIG.tampilkanTense) return ""; const n=namaTense(s); return n?`<span class="tag-tense${kecil?" kecil":""}">${esc(n)}</span>`:""; };
+const POLA_PETUNJUK=[
+  /\bby the time [^,?!]+/i,
+  /\bbefore [^,?!]+/i,
+  /\bby (?:the end of (?:this |the )?\w+|next \w+|tomorrow(?: morning)?|\d+(?: ?[ap]\.m\.| o'clock)?|(?:mon|tues|wednes|thurs|fri|satur|sun)day|january|february|march|april|may|june|july|august|september|october|november|december)/i,
+  /\bwhen [^,?!]+/i,
+  /\b(?:at|this time) [^,!?]*?\b(?:tomorrow|tonight|yesterday(?: (?:morning|afternoon|evening))?|last night|this (?:morning|afternoon|evening))\b/i,
+  /\b\w+ \w+ ago\b/i,
+  /\b(?:look|listen|be quiet)(?=\s*[!,])/i,
+  /\blook at (?:the|that|those|these) [^!.,?]+/i,
+  /\b(?:last|next) (?:night|week|month|year|time|(?:mon|tues|wednes|thurs|fri|satur|sun)day|june|december)\b/i,
+  /\byesterday(?: (?:morning|afternoon|evening))?\b/i,
+  /\bthis morning\b/i,
+  /\bin (?:19|20)\d\d\b/i,
+  /\bsince [^,.!?]+/i,
+  /\bfor \w+ (?:years|months|weeks|days)\b/i,
+  /\b(?:right now|at the moment|now)\b/i,
+  /\b(?:tomorrow|tonight)\b/i,
+  /\b(?:every \w+|on (?:(?:mon|tues|wednes|thurs|fri|satur|sun)days|weekdays)|in the morning|for a living)\b/i,
+  /\b(?:i promise|i'm sure|i think|don't worry)\b/i,
+  /\bat \d+(?: ?[ap]\.m\.| o'clock)?/i
+];
+function cariPetunjuk(teks){
+  const bersih=teks.replace(/[\[\]]/g,"").replace(/\([^)]*\)/g," ").replace(/____/g," ").replace(/\s+/g," ");
+  for(const p of POLA_PETUNJUK){ const m=bersih.match(p); if(m) return m[0].trim().replace(/[,!?;:]+$/,"").replace(/(?<![ap]\.m)\.$/,""); }
+  const a=teks.match(/\b(just|already|yet|never|ever|always|usually)\b/i); if(a) return a[0];
+  if(/\([^)]*\bstill\b[^)]*\)/i.test(teks)) return "still";
+  return "";
+}
+function jelaskan(s){
+  const inf=INFO_NOMOR[s.asli]; if(!inf) return "";
+  const t=TENSE[inf[0]]; if(!t) return "";
+  const clue=cariPetunjuk(s.q);
+  let isi=`<p><span class="lbl">Use</span>${esc(t.guna)}.</p>`;
+  if(clue) isi+=`<p><span class="lbl">Clue</span>“${esc(clue)}”</p>`;
+  if(s.t==="koreksi"){
+    const bag=[...s.q.matchAll(/\[([^\]]+)\]/g)].map(m=>m[1]);
+    const salah=bag["ABCD".indexOf(s.w)]||"";
+    isi+=`<p><span class="lbl">Error</span>Part ${esc(s.w)}: <em>${esc(salah)}</em> → <em>${esc(s.j[0])}</em></p>`;
+  } else {
+    const h=s.q.match(/\(([^)]+)\)/); const v=h?h[1].split("/").pop().trim():"";
+    const alt=s.j.slice(1).filter(x=>!x.startsWith("'"));
+    isi+=`<p><span class="lbl">Answer</span>${v?`(${esc(v)}) → `:""}<em>${esc(s.j[0])}</em>${alt.length?` <span class="alt">· also accepted: ${alt.map(esc).join(", ")}</span>`:""}</p>`;
+  }
+  isi+=`<p><span class="lbl">Tip</span>${esc(inf[1])}</p>`;
+  return `<div class="jelas"><div class="jelas-kepala"><b>${esc(t.nama)}</b><code>${esc(t.rumus)}</code></div>${isi}</div>`;
+}
+
+/* =========================================================
+   GERBANG SANDI
+   ========================================================= */
+const KUNCI_SANDI="smkmikael:sandi:"+KONFIG.idUjian;
+const cocokKode=(s,kode)=>!!(kode&&kode.length)&&s.length===kode.length&&[...s].every((c,i)=>c.charCodeAt(0)+7===kode[i]);
+const sandiCocok=s=>cocokKode(s,KONFIG.sandiKode);
+function bukaGerbang(){S.sandiOk=true;$("gerbang").hidden=true;document.body.classList.remove("terkunci-sandi");}
+function siapkanGerbang(){ if(!KONFIG.sandiKode||!KONFIG.sandiKode.length){bukaGerbang();return;} try{ if(sessionStorage.getItem(KUNCI_SANDI)==="1"){bukaGerbang();return;} }catch(e){} document.body.classList.add("terkunci-sandi"); setTimeout(()=>$("gerbangSandi").focus(),50); }
+function goyangkan(el){ el.classList.remove("goyang"); void el.offsetWidth; el.classList.add("goyang"); }
+$("gerbangForm").addEventListener("submit",e=>{ e.preventDefault(); const inp=$("gerbangSandi"); if(sandiCocok(inp.value.trim())){ try{sessionStorage.setItem(KUNCI_SANDI,"1");}catch(err){} bukaGerbang(); } else { $("gerbangSalah").textContent="Wrong password. Try again."; inp.value=""; inp.focus(); goyangkan($("gerbangForm")); } });
+
+/* =========================================================
+   MULAI / LANJUT / WAKTU
+   ========================================================= */
+$("btnMulai").addEventListener("click",async()=>{ const nama=$("nama").value.trim(),kelas=$("kelas").value.trim(); if(!nama||!kelas){alert("Please fill in your name and class first.");return;} tambahHitung(); tampilkanHitung(); catatRiwayat(S.rencana.paket); S.nama=nama;S.kelas=kelas;S.mulaiEpoch=Date.now();S.waktuMulai=new Date(S.mulaiEpoch);S.tenggat=S.mulaiEpoch+KONFIG.durasiMenit*60*1000; await mintaLayarPenuh(); S.mulai=true; tampilkan("layarSoal"); $("kopStatus").hidden=false; renderSoal(); S.timer=setInterval(detak,1000); detak(); simpanProgres(); });
+$("btnLanjut").addEventListener("click",async()=>{ await mintaLayarPenuh(); S.mulai=true; tampilkan("layarSoal"); $("kopStatus").hidden=false; $("pelanggaranTeks").textContent=`${S.pelanggaran.length}/${KONFIG.maksPelanggaran}`; if(S.pelanggaran.length)$("pilPelanggaran").classList.add("bahaya"); renderSoal(); S.timer=setInterval(detak,1000); detak(); if(KONFIG.refreshJadiPelanggaran&&!S.selesai){S.terakhirPelanggaran=0;catatPelanggaran("Page was reloaded",true);} simpanProgres(); });
+async function mintaLayarPenuh(){ const el=document.documentElement; try{ await (el.requestFullscreen||el.webkitRequestFullscreen).call(el); }catch(e){} }
+const dalamLayarPenuh=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+function sisaDetikSekarang(){ if(!S.tenggat) return KONFIG.durasiMenit*60; return Math.max(0,Math.round((S.tenggat-Date.now())/1000)); }
+function detak(){ S.sisaDetik=sisaDetikSekarang(); $("waktu").textContent=fmtWaktu(S.sisaDetik); if(S.sisaDetik<=60)$("pilWaktu").classList.add("bahaya"); if(S.sisaDetik<=0) selesaikan("Time is up"); }
+
+/* =========================================================
+   PENGAWASAN
+   ========================================================= */
+function catatPelanggaran(alasan,senyap){
+  if(!S.mulai||S.selesai||S.overlayTerbuka||S.dialogTerbuka||S.terjemahTerbuka) return;
+  const kini=Date.now(); if(kini-S.terakhirPelanggaran<1500) return; S.terakhirPelanggaran=kini;
+  S.pelanggaran.push({jam:jamSekarang(),alasan,soal:S.indeks+1}); const n=S.pelanggaran.length;
+  kirimKeSheet({jenis:"pelanggaran",paket:S.paket,nama:S.nama,kelas:S.kelas,jam:jamSekarang(),alasan,soal:S.indeks+1,urutan:n});
+  $("pelanggaranTeks").textContent=`${n}/${KONFIG.maksPelanggaran}`; $("pilPelanggaran").classList.add("bahaya"); simpanProgres();
+  if(n>=KONFIG.maksPelanggaran){selesaikan("Locked due to violations");return;} if(senyap) return;
+  S.overlayTerbuka=true; $("tiraiHitung").textContent=n; $("tiraiAlasan").textContent=alasan+"."; const sisa=KONFIG.maksPelanggaran-n;
+  $("tiraiSisa").textContent=sisa===1?"One more violation and the exam will be locked.":`${sisa} chances left before the exam is locked.`; $("tirai").classList.add("tampil");
+}
+$("btnKembali").addEventListener("click",async()=>{ await mintaLayarPenuh(); $("tirai").classList.remove("tampil"); S.overlayTerbuka=false; S.terakhirPelanggaran=Date.now(); });
+document.addEventListener("visibilitychange",()=>{ if(document.hidden) catatPelanggaran("Switched tab or minimised the window"); });
+window.addEventListener("blur",()=>catatPelanggaran("Focus moved to another app or window"));
+document.addEventListener("fullscreenchange",()=>{ if(!dalamLayarPenuh()) catatPelanggaran("Left fullscreen mode"); });
+document.addEventListener("webkitfullscreenchange",()=>{ if(!dalamLayarPenuh()) catatPelanggaran("Left fullscreen mode"); });
+document.addEventListener("contextmenu",e=>{ if(S.mulai) e.preventDefault(); });
+["copy","cut","paste"].forEach(ev=>document.addEventListener(ev,e=>{ if(S.mulai) e.preventDefault(); }));
+document.addEventListener("keydown",e=>{ const k=e.key.toLowerCase(); const muatUlang=e.key==="F5"||((e.ctrlKey||e.metaKey)&&k==="r"); if(S.sandiOk&&!S.selesai&&muatUlang){e.preventDefault();return;} if(!S.mulai||S.selesai) return; const blok=e.key==="F12"||e.key==="Escape"||(e.ctrlKey&&["c","v","x","u","s","p","t","n","w","r"].includes(k))||(e.ctrlKey&&e.shiftKey&&["i","j","c"].includes(k))||(e.altKey&&e.key==="Tab"); if(blok) e.preventDefault(); });
+window.addEventListener("beforeunload",e=>{ if((S.sandiOk||S.mulai)&&!S.selesai&&!S.direset){e.preventDefault();e.returnValue="";} });
+
+/* =========================================================
+   SOAL
+   ========================================================= */
+function renderSoal(){
+  const i=S.indeks,s=S.soal[i],total=S.soal.length,box=$("isiSoal");
+  $("nomor").textContent=`Question ${i+1} of ${total} · ${labelTipe(s)}`;
+  if(s.t==="isian"){
+    box.innerHTML=`<div class="pertanyaan q-baris"><div class="q-teks">${hint(s.q).replace(/____/g,"______")}</div>${tagTense(s)}</div><div class="isian"><input type="text" id="jwb" autocomplete="off" spellcheck="false" placeholder="Type only the words for the blank" value="${esc(S.jawaban[i]??"")}"><div class="petunjuk">Example: <em>has just left</em>, <em>were still waiting</em>, <em>will have finished</em>, <em>did you buy</em>.</div></div>`;
+    pasangInput($("jwb"),v=>{S.jawaban[i]=v;});
+  } else if(s.t==="koreksi"){
+    const j=S.jawaban[i]||{l:"",v:""}; let k=0;
+    const kal=esc(s.q).replace(/\[([^\]]+)\]/g,(m,g)=>{const L="ABCD"[k++];return `<button type="button" class="seg ${j.l===L?"sel":""}" data-l="${L}"><small>${L}</small>${g}</button>`;});
+    box.innerHTML=`<div class="pertanyaan q-baris"><div class="q-teks">${kal}</div>${tagTense(s)}</div><div class="fixrow">Wrong part: <b id="pilih">${j.l||"–"}</b></div><div class="fixrow"><input type="text" id="jwb" autocomplete="off" spellcheck="false" placeholder="Correct form of that part" value="${esc(j.v||"")}"></div><div class="petunjuk">One underlined part has a <em>verb</em> error. Tap it, then type the correct form. You need both.</div>`;
+    box.querySelectorAll(".seg").forEach(b=>b.addEventListener("click",()=>{ const cur=S.jawaban[i]||{l:"",v:""}; cur.l=b.dataset.l; S.jawaban[i]=cur; box.querySelectorAll(".seg").forEach(x=>x.classList.toggle("sel",x===b)); $("pilih").textContent=b.dataset.l; renderNav(); simpanProgres(); }));
+    pasangInput($("jwb"),v=>{const cur=S.jawaban[i]||{l:"",v:""};cur.v=v;S.jawaban[i]=cur;});
+  } else {
+    const d=KONFIG.paket.find(p=>p.nama===S.paket).dialog[s.di];
+    const lines=d.baris.map((b,bi)=>{ const kini=bi===s.bi; let tx=hint(b[1]); tx=kini?tx.replace("____","<mark>______</mark>"):tx.replace("____","______"); return `<p class="${kini?"kini":""}"><span class="sp">${esc(b[0])}</span><span>${tx}</span>${kini?tagTense(s):""}</p>`; }).join("");
+    box.innerHTML=`<div class="dlg"><h4>${esc(d.judul)}</h4>${lines}</div><div class="isian"><input type="text" id="jwb" autocomplete="off" spellcheck="false" placeholder="Words for the highlighted blank" value="${esc(S.jawaban[i]??"")}"><div class="petunjuk">Read the whole dialogue. The <em>situation</em> decides the tense.</div></div>`;
+    pasangInput($("jwb"),v=>{S.jawaban[i]=v;});
+  }
+  $("btnSebelum").disabled=i===0; $("btnBerikut").disabled=i===total-1; renderNav();
+}
+function pasangInput(inp,set){ inp.addEventListener("input",()=>{ set(inp.value); renderNav(); simpanNanti(); }); inp.addEventListener("keydown",e=>{ if(e.key==="Enter"&&S.indeks<S.soal.length-1){ S.indeks++; renderSoal(); simpanProgres(); } }); if(!("ontouchstart" in window)) inp.focus(); }
+function renderNav(){
+  const nJawab=S.soal.filter((_,j)=>terjawab(j)).length;
+  $("kumpulInfo").textContent=`${nJawab} of ${S.soal.length} answered. Press this only when you have finished all questions.`;
+  $("navsoal").innerHTML=S.soal.map((_,j)=>`<button class="${j===S.indeks?"sekarang":""} ${terjawab(j)?"terjawab":""}" data-i="${j}" aria-label="Question ${j+1}">${j+1}</button>`).join("");
+  $("navsoal").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{ S.indeks=Number(b.dataset.i); renderSoal(); simpanProgres(); }));
+}
+$("btnSebelum").addEventListener("click",()=>{ if(S.indeks>0){S.indeks--;renderSoal();simpanProgres();} });
+$("btnBerikut").addEventListener("click",()=>{ if(S.indeks<S.soal.length-1){S.indeks++;renderSoal();simpanProgres();} });
+$("btnKumpul").addEventListener("click",()=>{ const kosong=S.soal.filter((_,j)=>!terjawab(j)).length; $("dialogIsi").textContent=kosong?`${kosong} question${kosong>1?"s are":" is"} still unanswered. Blank answers count as wrong, and the correct answers and explanations will stay locked.`:"All questions are answered. Once submitted, answers cannot be changed."; S.dialogTerbuka=true; $("dialogKumpul").classList.add("tampil"); $("btnBatalKumpul").focus(); });
+$("btnBatalKumpul").addEventListener("click",()=>{ $("dialogKumpul").classList.remove("tampil"); S.dialogTerbuka=false; });
+$("btnYakinKumpul").addEventListener("click",()=>{ $("dialogKumpul").classList.remove("tampil"); S.dialogTerbuka=false; selesaikan("Submitted by student"); });
+
+/* =========================================================
+   SELESAI
+   renderHasil() membangun layar hasil lengkap (skor, kunci,
+   penjelasan, log). Dipakai saat submit DAN saat reload
+   setelah selesai, jadi hasil tidak hilang.
+   ========================================================= */
+function renderHasil(cara,durasi){
+  const benar=S.soal.filter((_,i)=>benarkah(i)).length, skor=Math.round(benar/S.soal.length*100), dikunci=cara.startsWith("Locked");
+  $("skorAngka").textContent=skor; $("skorKotak").classList.toggle("dikunci",dikunci); $("statusHasil").textContent=cara; $("statusHasil").className="status "+(dikunci?"dikunci":"selesai");
+  $("metaHasil").textContent=`${S.nama} · ${S.kelas} · ${S.paket} · ${benar} of ${S.soal.length} correct · ${fmtWaktu(durasi)} used`;
+  $("metaPelanggaran").textContent=`${S.pelanggaran.length} violation${S.pelanggaran.length===1?"":"s"} recorded`;
+  tampilkanHitung();
+  $("rekapWrap").hidden=!KONFIG.tampilkanRincian;
+  /* kunci & penjelasan hanya terbuka kalau SEMUA soal dijawab (benar atau salah) */
+  const kosongAkhir=S.soal.filter((_,i)=>!terjawab(i)).length, terbuka=kosongAkhir===0;
+  $("kunciInfo").hidden=terbuka;
+  $("kunciInfo").textContent=terbuka?"":`Correct answers and explanations are locked: ${kosongAkhir} question${kosongAkhir>1?"s were":" was"} left blank. They only open when every question is answered.`;
+  $("rekapJawaban").innerHTML=S.soal.map((s,i)=>{ const st=!terjawab(i)?"kosong":benarkah(i)?"ok":"salah"; const tanda=st==="ok"?"\u2713":st==="salah"?"\u2715":"\u2013"; let ket=!terjawab(i)?"Not answered":`Your answer: ${esc(teksJawab(i))}`; if(terbuka&&KONFIG.tampilkanKunci&&st!=="ok") ket+=` \u00b7 Correct: ${esc(teksKunci(s))}`; const pj=terbuka&&KONFIG.tampilkanPenjelasan?jelaskan(s):""; return `<div class="rekap-item"><span class="tanda ${st}">${tanda}</span><div class="rekap-isi"><div>${i+1}. ${esc(polos(s.q))}${tagTense(s,true)}</div><div class="ket">${ket}</div>${pj}</div></div>`; }).join("");
+  const pk=KONFIG.paket.find(p=>p.nama===S.paket);
+  S.detail=S.soal.map((s,i)=>({no:s.asli+1,tipe:s.t==="isian"?"Isian":s.t==="koreksi"?"Koreksi":"Dialog",soal:polos(s.q),jawaban:teksJawab(i),kunci:teksKunci(pk.soal[s.asli]),benar:benarkah(i)?1:0})).sort((a,b)=>a.no-b.no);
+  const salah=S.detail.filter(d=>!d.benar);
+  S.jawabanTeks=salah.map(d=>`${d.no}:${d.jawaban}`).join(" | ");
+  S.salahNomor=salah.map(d=>d.no).join(", ");
+  S.salahRincian=salah.map(d=>`#${d.no} ${d.soal} → jawab: ${d.jawaban} | kunci: ${d.kunci}`).join("\n");
+  const semuaLog=S.pelanggaran.map(p=>`<li><time>${p.jam}</time><span>${p.alasan} (question ${p.soal})</span></li>`).concat(S.logTerjemah.map(p=>`<li><time>${p.jam}</time><span>${p.alasan} (question ${p.soal}) \u00b7 not counted</span></li>`));
+  $("logPelanggaran").innerHTML=semuaLog.length?semuaLog.join(""):`<li class="kosong-log">No violations. Well done.</li>`;
+  S.ringkasan=[`EXAM: ${KONFIG.judul} (${S.paket})`,`Name: ${S.nama} | Class: ${S.kelas}`,`Score: ${skor} (${benar}/${S.soal.length}) | Status: ${cara}`,`Started: ${S.waktuMulai.toLocaleString("id-ID")} | Time used: ${fmtWaktu(durasi)}`,`Attempt on this device: ${bacaHitung()} | Sets done: ${teksRiwayat()}`,`Violations: ${S.pelanggaran.length}`,...S.pelanggaran.map(p=>`  - ${p.jam} ${p.alasan} (question ${p.soal})`),`Translation attempts: ${S.logTerjemah.length}`,`Wrong answers: ${S.jawabanTeks||"none"}`].join("\n");
+  S.caraSelesai=cara;S.skorAkhir=skor;S.benarAkhir=benar;S.durasiAkhir=fmtWaktu(durasi);
+  $("kopStatus").hidden=true; tampilkan("layarHasil"); window.scrollTo(0,0);
+  return {benar,skor};
+}
+function selesaikan(cara){
+  if(S.selesai) return; S.selesai=true; S.sisaDetik=sisaDetikSekarang(); clearInterval(S.timer);
+  $("tirai").classList.remove("tampil"); S.overlayTerbuka=false; if(dalamLayarPenuh()&&document.exitFullscreen) document.exitFullscreen().catch(()=>{});
+  const durasi=KONFIG.durasiMenit*60-S.sisaDetik;
+  const {benar,skor}=renderHasil(cara,durasi);
+  simpanProgres();
+  kirimHasil({jenis:"hasil",kuis:KONFIG.judul,paket:S.paket,nama:S.nama,kelas:S.kelas,mulai:S.waktuMulai.toLocaleString("id-ID"),durasi:fmtWaktu(durasi),skor,benar,total:S.soal.length,status:cara,jumlahPelanggaran:S.pelanggaran.length,percobaan:bacaHitung(),pelanggaran:S.pelanggaran.map(p=>`${p.jam} ${p.alasan} (question ${p.soal})`).join("; "),jawaban:S.jawabanTeks,salahNomor:S.salahNomor,salahRincian:S.salahRincian,detail:S.detail});
+}
+function kirimKeSheet(data){ if(!KONFIG.sheetUrl) return Promise.resolve(false); return fetch(KONFIG.sheetUrl,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)}).then(()=>true).catch(()=>false); }
+async function kirimHasil(data){ const el=$("statusKirim"); if(!KONFIG.sheetUrl){el.hidden=true;return;} el.hidden=false; el.className="kirim proses"; el.textContent="Sending your results to the teacher…"; let ok=await kirimKeSheet(data); if(!ok){ await new Promise(r=>setTimeout(r,2000)); ok=await kirimKeSheet(data); } el.className="kirim "+(ok?"ok":"gagal"); el.textContent=ok?"Your results have been sent to the teacher.":"Sending failed. Copy the summary below and send it to your teacher."; }
+$("btnSalin").addEventListener("click",async()=>{ try{ await navigator.clipboard.writeText(S.ringkasan); $("btnSalin").textContent="Summary copied"; }catch{ prompt("Copy this text:",S.ringkasan); } });
+function tampilkan(id){ document.querySelectorAll(".layar").forEach(l=>l.classList.remove("aktif")); $(id).classList.add("aktif"); }
+
+/* =========================================================
+   SESI: SIMPAN, KUNCI PAKET, LANJUT, RESET
+   ========================================================= */
+const KUNCI_SIMPAN="smkmikael:kuis:"+KONFIG.idUjian;
+const KUNCI_RESET_OK="smkmikael:resetok:"+KONFIG.idUjian;
+const sandiIn=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))), sandiOut=s=>JSON.parse(decodeURIComponent(escape(atob(s))));
+function bacaSimpanan(){ try{ const r=localStorage.getItem(KUNCI_SIMPAN); return r?sandiOut(r):null; }catch(e){ return null; } }
+function hapusSimpanan(){ try{ localStorage.removeItem(KUNCI_SIMPAN); }catch(e){} }
+function simpanProgres(){ if(S.direset||!KONFIG.simpanProgres||!S.mulai||!S.rencana) return; try{ localStorage.setItem(KUNCI_SIMPAN,sandiIn({v:1,id:KONFIG.idUjian,dimulai:true,nama:S.nama,kelas:S.kelas,rencana:S.rencana,jawaban:S.jawaban,indeks:S.indeks,pelanggaran:S.pelanggaran,logTerjemah:S.logTerjemah,mulaiEpoch:S.mulaiEpoch,tenggat:S.tenggat,selesai:S.selesai,cara:S.caraSelesai||"",skor:S.skorAkhir??null,benar:S.benarAkhir??null,total:S.soal.length,durasi:S.durasiAkhir||"",ringkasan:S.ringkasan||""})); }catch(e){} }
+function kunciRencana(){ try{ const ada=bacaSimpanan(); if(ada&&ada.id===KONFIG.idUjian&&ada.dimulai!==false) return; localStorage.setItem(KUNCI_SIMPAN,sandiIn({v:1,id:KONFIG.idUjian,dimulai:false,rencana:S.rencana})); }catch(e){} }
+function simpanNanti(){ clearTimeout(S.tundaSimpan); S.tundaSimpan=setTimeout(simpanProgres,400); }
+window.addEventListener("pagehide",simpanProgres);
+function buatRencana(){ const iPaket=pilihPaket(); const urut=KONFIG.paket[iPaket].soal.map((_,i)=>i); if(KONFIG.acakSoal) acak(urut); return {paket:iPaket,urut}; }
+function rencanaSah(r){ const pk=r&&KONFIG.paket[r.paket]; return !!(pk&&Array.isArray(r.urut)&&r.urut.length===pk.soal.length); }
+function terapkanRencana(r){ const pk=KONFIG.paket[r.paket]||KONFIG.paket[0]; S.rencana=r; S.paket=pk.nama; S.soal=r.urut.map(i=>({...pk.soal[i],asli:i})); $("infoSoal").textContent=`${S.soal.length} questions: 10 fill in, 5 error correction, 5 dialogue`; $("kopJudul").textContent=`${KONFIG.judul} \u00b7 ${S.paket}`; }
+function cekReset(){ const q=new URLSearchParams(location.search); if(!q.has("reset-exam")) return null; const diberi=q.get("reset-exam")||"", perlu=String(KONFIG.kunciReset||""); const sah=perlu===""||diberi===perlu; if(sah) hapusSimpanan(); q.delete("reset-exam"); const sisa=q.toString(); try{ history.replaceState(null,"",location.pathname+(sisa?"?"+sisa:"")+location.hash); }catch(e){} return sah?"ok":"gagal"; }
+function tampilkanLanjut(){ const jml=S.soal.filter((_,j)=>terjawab(j)).length; $("lanjutNama").textContent=S.nama||"-"; $("lanjutKelas").textContent=S.kelas||"-"; $("lanjutJawab").textContent=`${jml} of ${S.soal.length}`; $("lanjutWaktu").textContent=fmtWaktu(sisaDetikSekarang()); $("lanjutPelanggaran").textContent=`${S.pelanggaran.length} of ${KONFIG.maksPelanggaran}`; $("lanjutCatatan").textContent=KONFIG.refreshJadiPelanggaran?"The clock keeps running while the page is closed, and reloading this page is recorded as a violation.":"The clock keeps running while the page is closed."; $("waktu").textContent=fmtWaktu(sisaDetikSekarang()); tampilkan("layarLanjut"); }
+function tampilkanTerkunci(d){ S.selesai=true; $("kunciSkor").textContent=d.skor??0; const dikunci=String(d.cara||"").startsWith("Locked"); $("kunciSkorKotak").classList.toggle("dikunci",dikunci); $("kunciStatus").textContent=d.cara||"Submitted"; $("kunciStatus").className="status "+(dikunci?"dikunci":"selesai"); $("kunciMeta").textContent=`${d.nama} \u00b7 ${d.kelas} \u00b7 ${S.paket} \u00b7 ${d.benar??0} of ${d.total??S.soal.length} correct`+(d.durasi?` \u00b7 ${d.durasi} used`:""); $("kunciPelanggaran").textContent=`${(d.pelanggaran||[]).length} violation${(d.pelanggaran||[]).length===1?"":"s"} recorded`; S.ringkasan=d.ringkasan||""; $("kopStatus").hidden=true; tampilkan("layarTerkunci"); }
+$("btnSalinKunci").addEventListener("click",async()=>{ try{ await navigator.clipboard.writeText(S.ringkasan); $("btnSalinKunci").textContent="Summary copied"; }catch{ prompt("Copy this text:",S.ringkasan); } });
+
+/* =========================================================
+   TOMBOL RESET GURU (setelah selesai, pakai sandi)
+   ========================================================= */
+const adaSandiReset=!!(KONFIG.sandiResetKode&&KONFIG.sandiResetKode.length);
+["btnResetHasil","btnResetKunci"].forEach(id=>{ $(id).hidden=!adaSandiReset; });
+function bukaDialogReset(){ if(!S.selesai) return; $("sandiReset").value=""; $("resetSalah").textContent=""; $("dialogReset").classList.add("tampil"); setTimeout(()=>$("sandiReset").focus(),50); }
+function tutupDialogReset(){ $("dialogReset").classList.remove("tampil"); }
+$("btnResetHasil").addEventListener("click",bukaDialogReset);
+$("btnResetKunci").addEventListener("click",bukaDialogReset);
+$("btnBatalReset").addEventListener("click",tutupDialogReset);
+$("formReset").addEventListener("submit",e=>{
+  e.preventDefault();
+  const inp=$("sandiReset");
+  if(!cocokKode(inp.value.trim(),KONFIG.sandiResetKode)){ $("resetSalah").textContent="Wrong reset password."; inp.value=""; inp.focus(); goyangkan($("formReset")); return; }
+  /* reset hanya menghapus percobaan; counter & riwayat paket TIDAK dihapus */
+  S.direset=true; clearTimeout(S.tundaSimpan); hapusSimpanan();
+  try{ sessionStorage.setItem(KUNCI_RESET_OK,"1"); }catch(err){}
+  location.replace(location.pathname+location.search+location.hash);
+});
+
+/* =========================================================
+   PENJAGA BAHASA
+   ========================================================= */
+function terjemahanAktif(){ const h=document.documentElement; if(h.classList.contains("translated-ltr")||h.classList.contains("translated-rtl")) return true; if(document.querySelector(".goog-te-banner-frame, .skiptranslate, #goog-gt-tt")) return true; if(document.querySelector("font[_msttexthash], [_msthash], [_mstmutation]")) return true; if(document.querySelector("font[style*='vertical-align']")) return true; return false; }
+function periksaTerjemahan(){ if(!KONFIG.blokirTerjemahan||S.terjemahTerbuka) return; if(!terjemahanAktif()) return; S.terjemahTerbuka=true; if(S.mulai&&!S.selesai){ const c={jam:jamSekarang(),alasan:"Translation tool detected",soal:S.indeks+1}; S.logTerjemah.push(c); kirimKeSheet({jenis:"pelanggaran",paket:S.paket,nama:S.nama,kelas:S.kelas,jam:c.jam,alasan:c.alasan,soal:c.soal,urutan:S.pelanggaran.length+S.logTerjemah.length}); simpanProgres(); } $("terjemahMasihAktif").hidden=true; $("tiraiTerjemahan").classList.add("tampil"); }
+$("btnTerjemahanSelesai").addEventListener("click",async()=>{ if(terjemahanAktif()){$("terjemahMasihAktif").hidden=false;return;} $("tiraiTerjemahan").classList.remove("tampil"); S.terjemahTerbuka=false; S.terakhirPelanggaran=Date.now(); if(S.mulai&&!S.selesai) await mintaLayarPenuh(); });
+function jagaBahasa(){ if(!KONFIG.blokirTerjemahan) return; try{ new MutationObserver(periksaTerjemahan).observe(document.documentElement,{attributes:true,attributeFilter:["class","lang","_msthash"],childList:true,subtree:true}); }catch(e){} setInterval(periksaTerjemahan,1500); periksaTerjemahan(); }
+
+/* =========================================================
+   TEMA GELAP / TERANG
+   ========================================================= */
+const KUNCI_TEMA="smkmikael:tema";
+let tema=null; try{ tema=localStorage.getItem(KUNCI_TEMA); }catch(e){}
+if(tema!=="gelap"&&tema!=="terang") tema=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"gelap":"terang";
+function pasangTema(t){ document.documentElement.dataset.tema=t; const b=$("btnTema"); b.textContent=t==="gelap"?"\u2600":"\u263E"; const ket=t==="gelap"?"Switch to light mode":"Switch to dark mode"; b.title=ket; b.setAttribute("aria-label",ket); }
+pasangTema(tema);
+$("btnTema").addEventListener("click",()=>{ tema=tema==="gelap"?"terang":"gelap"; pasangTema(tema); try{ localStorage.setItem(KUNCI_TEMA,tema); }catch(e){} });
+
+/* =========================================================
+   COUNTER PERCOBAAN + RIWAYAT PAKET
+   Disimpan terpisah dari data percobaan, jadi TIDAK ikut terhapus saat reset.
+   ========================================================= */
+const KUNCI_HITUNG="smkmikael:percobaan:"+KONFIG.idUjian;
+const KUNCI_RIWAYAT="smkmikael:riwayat:"+KONFIG.idUjian;
+function bacaHitung(){ try{ return parseInt(localStorage.getItem(KUNCI_HITUNG),10)||0; }catch(e){ return 0; } }
+function tambahHitung(){ const n=bacaHitung()+1; try{ localStorage.setItem(KUNCI_HITUNG,String(n)); }catch(e){} return n; }
+function tampilkanHitung(){ const n=bacaHitung(); document.querySelectorAll(".hitungPercobaan").forEach(el=>el.textContent=n); }
+function bacaRiwayat(){ try{ const a=JSON.parse(localStorage.getItem(KUNCI_RIWAYAT)); return Array.isArray(a)?a.filter(n=>Number.isInteger(n)&&n>=0&&n<KONFIG.paket.length):[]; }catch(e){ return []; } }
+function tulisRiwayat(a){ try{ localStorage.setItem(KUNCI_RIWAYAT,JSON.stringify(a)); }catch(e){} }
+function catatRiwayat(i){ const a=bacaRiwayat().filter(n=>n!==i); a.push(i); tulisRiwayat(a); }
+function teksRiwayat(){ const a=bacaRiwayat(); return a.length?a.map(i=>KONFIG.paket[i].nama).join(", "):"-"; }
+/* pilih paket: hanya dari yang BELUM pernah dikerjakan di perangkat ini.
+   Kalau semua paket sudah dikerjakan, putaran baru dimulai (paket terakhir tidak langsung diulang). */
+function pilihPaket(){
+  if(!KONFIG.acakPaket) return 0;
+  const semua=KONFIG.paket.map((_,i)=>i), riw=bacaRiwayat();
+  let calon=semua.filter(i=>!riw.includes(i));
+  if(!calon.length){
+    const terakhir=riw[riw.length-1];
+    calon=semua.filter(i=>i!==terakhir);
+    if(!calon.length) calon=semua;
+    tulisRiwayat(semua.length>1?[terakhir]:[]);
+  }
+  return calon[Math.floor(Math.random()*calon.length)];
+}
+/* percobaan yang sudah ada sebelum update ini: dihitung 1 dan paketnya masuk riwayat */
+(function(){ const d=bacaSimpanan(); if(d&&d.id===KONFIG.idUjian&&d.dimulai!==false){ if(bacaHitung()===0) tambahHitung(); if(rencanaSah(d.rencana)&&!bacaRiwayat().includes(d.rencana.paket)) catatRiwayat(d.rencana.paket); } })();
+tampilkanHitung();
+
+/* =========================================================
+   BOOTSTRAP
+   ========================================================= */
+(function jalan(){
+  const hasilReset=cekReset(); if(hasilReset==="ok")$("bannerReset").hidden=false; if(hasilReset==="gagal")$("bannerResetGagal").hidden=false;
+  try{ if(sessionStorage.getItem(KUNCI_RESET_OK)==="1"){ sessionStorage.removeItem(KUNCI_RESET_OK); $("bannerReset").hidden=false; } }catch(e){}
+  siapkanGerbang();
+  const d=bacaSimpanan(); const cocok=d&&d.id===KONFIG.idUjian&&rencanaSah(d.rencana);
+  if(cocok&&d.dimulai!==false&&KONFIG.simpanProgres){
+    terapkanRencana(d.rencana); S.nama=d.nama; S.kelas=d.kelas;
+    S.jawaban=Array.isArray(d.jawaban)&&d.jawaban.length===S.soal.length?d.jawaban:S.soal.map(()=>null);
+    S.indeks=Math.min(Math.max(0,d.indeks||0),S.soal.length-1); S.pelanggaran=d.pelanggaran||[]; S.logTerjemah=d.logTerjemah||[];
+    S.mulaiEpoch=d.mulaiEpoch||Date.now(); S.tenggat=d.tenggat||(S.mulaiEpoch+KONFIG.durasiMenit*60*1000); S.waktuMulai=new Date(S.mulaiEpoch); S.sisaDetik=sisaDetikSekarang();
+    jagaBahasa();
+    if(d.selesai){
+      /* sudah selesai: tampilkan ulang hasil LENGKAP (kunci + penjelasan + log), tanpa kirim ulang ke Sheet */
+      S.selesai=true;
+      const [mm,ss]=String(d.durasi||"0:0").split(":").map(Number);
+      renderHasil(d.cara||"Submitted",(mm||0)*60+(ss||0));
+      return;
+    }
+    if(KONFIG.waktuTerusBerjalan&&sisaDetikSekarang()<=0){S.mulai=true;selesaikan("Time is up");return;}
+    tampilkanLanjut(); return;
+  }
+  terapkanRencana(cocok?d.rencana:buatRencana()); kunciRencana(); S.jawaban=S.soal.map(()=>null);
+  $("waktu").textContent=fmtWaktu(KONFIG.durasiMenit*60); jagaBahasa(); tampilkan("layarMulai");
+})();
+</script>
+</body>
+</html>
