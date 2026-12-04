@@ -870,13 +870,18 @@ tampilkanHitung();
 (function () {
   /* JADWAL (WIB = UTC+7). Di luar jadwal ini ujian terbuka. */
   var JADWAL = [
+      var JADWAL = [
     { sampai: new Date("2026-12-03T11:00:00+07:00").getTime(),
       sub: "Istirahat dulu belum sarapan gwehj",
       label: "Ujian dibuka pukul 11.00 WIB, tinggal" },
     { dari: new Date("2026-12-03T15:00:00+07:00").getTime(),
       sampai: new Date("2026-12-04T07:30:00+07:00").getTime(),
       sub: "Istirahat dulu capek aku nak pulang",
-      label: "Ujian dibuka lagi besok, 4 Desember pukul 07.30 WIB, tinggal" }
+      label: "Ujian dibuka lagi besok, 4 Desember pukul 07.30 WIB, tinggal" },
+    { dari: new Date("2026-12-04T09:00:00+07:00").getTime(),
+      sampai: new Date("2026-12-04T13:30:00+07:00").getTime(),
+      sub: "Istirahat dulu, lanjut lagi nanti",
+      label: "Ujian dibuka lagi pukul 13.30 WIB, tinggal" }
   ];
   var AKHIR = JADWAL[JADWAL.length - 1].sampai;
 
